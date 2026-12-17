@@ -187,7 +187,30 @@ node --test pasa y el ejemplo del README sigue corriendo.</div>
   <p class="sub wide">AGENTS.md es cómo trabajamos aquí, siempre activo. Una skill es cómo hacer un trabajo, cargada cuando hace falta.</p>
 </section>
 
-<!-- 15 · T+64 · ejemplo de skill -->
+<!-- 15 · T+62 · estructura de una skill -->
+<section class="slide dark" data-t="T+62">
+  <div class="eyebrow">// 5 · skills · estructura</div>
+  <h2>Una skill no es una lista.<br>Es un <span class="hl">árbol</span>.</h2>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:2.4vw;align-items:start;">
+    <div class="tpl" style="white-space:pre;line-height:1.6;"><span class="y">.claude/skills/release/</span>
+  SKILL.md        ← name + description
+  changelog.md    ← sub-skill
+  version.md      ← sub-skill
+  deploy-check.md ← sub-skill
+  scripts/
+    smoke-test.sh
+  references/
+    semver.md</div>
+    <div class="rules" style="margin-top:2vh;">
+      <div class="rl"><h3>Description</h3><p>Siempre en el context, una línea por skill.</p></div>
+      <div class="rl"><h3>SKILL.md</h3><p>Se abre cuando la tarea coincide. Lista los pasos y qué archivo cubre cada uno.</p></div>
+      <div class="rl"><h3>Sub-skills, scripts, references</h3><p>Se cargan solo cuando llega ese paso.</p></div>
+    </div>
+  </div>
+  <p class="sub wide">Por eso una skill grande casi no ocupa context.</p>
+</section>
+
+<!-- 16 · T+64 · ejemplo de skill -->
 <section class="slide" data-t="T+64">
   <div class="eyebrow">// 5 · skills · ejemplo</div>
   <h2>La skill trae<br>su propia verificación.</h2>
@@ -202,7 +225,27 @@ description: Escribe el reporte de gastos de un viaje. Úsalo cuando pidan un re
 <span class="y">4. Verifica que los balances sumen cero. Si no, para y dilo.</span></div>
 </section>
 
-<!-- 16 · T+72 · CLI vs MCP -->
+<!-- 17 · T+68 · skills dentro de skills -->
+<section class="slide dark" data-t="T+68">
+  <div class="eyebrow">// 5 · skills · un setup más grande</div>
+  <h2>En un setup más grande:<br>skills <span class="hl">dentro de skills</span>.</h2>
+  <div class="fig"><svg role="img" aria-label="La skill finance con cuatro skills debajo; para pagar facturas solo se carga accounts-payable" viewBox="0 0 1120 480" xmlns="http://www.w3.org/2000/svg"><rect x="250" y="2" width="620" height="60" rx="30" fill="none" stroke="#ffffff" stroke-width="3" stroke-dasharray="10 8"/><text x="560" y="42" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="26" fill="#ffffff">“Paga las facturas de esta semana”</text><line x1="560" y1="62" x2="560" y2="112" stroke="#ffd400" stroke-width="5"/><rect x="350" y="112" width="420" height="112" rx="16" fill="#ffd400" stroke="#ffffff" stroke-width="4"/><text x="560" y="160" text-anchor="middle" font-family="Space Grotesk, Arial, sans-serif" font-size="40" font-weight="700" fill="#0b0b10">finance</text><text x="560" y="198" text-anchor="middle" font-family="JetBrains Mono, Courier New, monospace" font-size="20" fill="#0b0b10">SKILL.md · description</text><line x1="560" y1="224" x2="560" y2="272" stroke="#ffd400" stroke-width="5"/><line x1="131.0" y1="272" x2="989.0" y2="272" stroke="rgba(255,255,255,.38)" stroke-width="3"/><line x1="560" y1="272" x2="417.0" y2="272" stroke="#ffd400" stroke-width="5"/><line x1="131.0" y1="272" x2="131.0" y2="320" stroke="rgba(255,255,255,.38)" stroke-width="3"/><rect x="0" y="320" width="262" height="108" rx="14" fill="none" stroke="rgba(255,255,255,.38)" stroke-width="3"/><text x="131.0" y="362" text-anchor="middle" font-family="JetBrains Mono, Courier New, monospace" font-size="21" font-weight="700" fill="rgba(255,255,255,.6)">bookkeeping</text><text x="131.0" y="400" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="21" fill="rgba(255,255,255,.6)">libros y conciliación</text><text x="131.0" y="466" text-anchor="middle" font-family="JetBrains Mono, Courier New, monospace" font-size="19" font-weight="700" fill="rgba(255,255,255,.38)">no se carga</text><line x1="417.0" y1="272" x2="417.0" y2="320" stroke="#ffd400" stroke-width="5"/><rect x="286" y="320" width="262" height="108" rx="14" fill="#ffd400" stroke="#ffffff" stroke-width="4"/><text x="417.0" y="362" text-anchor="middle" font-family="JetBrains Mono, Courier New, monospace" font-size="21" font-weight="700" fill="#0b0b10">accounts-payable</text><text x="417.0" y="400" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="21" fill="#0b0b10">facturas por pagar</text><text x="417.0" y="466" text-anchor="middle" font-family="JetBrains Mono, Courier New, monospace" font-size="19" font-weight="700" fill="#ffd400">se carga</text><line x1="703.0" y1="272" x2="703.0" y2="320" stroke="rgba(255,255,255,.38)" stroke-width="3"/><rect x="572" y="320" width="262" height="108" rx="14" fill="none" stroke="rgba(255,255,255,.38)" stroke-width="3"/><text x="703.0" y="362" text-anchor="middle" font-family="JetBrains Mono, Courier New, monospace" font-size="21" font-weight="700" fill="rgba(255,255,255,.6)">accounts-receivable</text><text x="703.0" y="400" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="21" fill="rgba(255,255,255,.6)">cobros pendientes</text><text x="703.0" y="466" text-anchor="middle" font-family="JetBrains Mono, Courier New, monospace" font-size="19" font-weight="700" fill="rgba(255,255,255,.38)">no se carga</text><line x1="989.0" y1="272" x2="989.0" y2="320" stroke="rgba(255,255,255,.38)" stroke-width="3"/><rect x="858" y="320" width="262" height="108" rx="14" fill="none" stroke="rgba(255,255,255,.38)" stroke-width="3"/><text x="989.0" y="362" text-anchor="middle" font-family="JetBrains Mono, Courier New, monospace" font-size="21" font-weight="700" fill="rgba(255,255,255,.6)">reporting</text><text x="989.0" y="400" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="21" fill="rgba(255,255,255,.6)">cierre del mes</text><text x="989.0" y="466" text-anchor="middle" font-family="JetBrains Mono, Courier New, monospace" font-size="19" font-weight="700" fill="rgba(255,255,255,.38)">no se carga</text></svg></div>
+  <p class="sub wide">Para empezar, una skill basta. Cuando tu setup crece, el agent lee la description de la skill grande y abre solo la parte que la tarea necesita. Lo mismo con slides: una skill de presentaciones, con una parte para Google Slides y otra para PowerPoint.</p>
+</section>
+
+<!-- 18 · T+70 · commands -->
+<section class="slide" data-t="T+70">
+  <div class="eyebrow">// 5 · commands</div>
+  <h2>Un command es un prompt<br>que corres <span class="hl">por nombre</span>.</h2>
+  <div class="loop">
+    <div class="step"><span class="n">tuyo</span><h3>Prompt guardado</h3><p><code>.claude/commands/review.md</code> se vuelve <code>/review</code> (o el equivalente en tu agent). Acepta argumentos: <code>/review src/split.js</code></p></div>
+    <div class="step"><span class="n">ya vienen</span><h3>Built-in</h3><p><code>/clear</code>, <code>/compact</code>, <code>/context</code>, <code>/mcp</code> y <code>/permissions</code>.</p></div>
+    <div class="step"><span class="n">la diferencia</span><h3>¿Command o skill?</h3><p>El command lo disparas tú. La skill la escoge el agent por su description.</p></div>
+  </div>
+  <p class="sub wide">Si siempre quieres decidir cuándo corre, hazlo command. Si el agent debe darse cuenta solo de cuándo aplica, hazlo skill.</p>
+</section>
+
+<!-- 19 · T+72 · CLI vs MCP -->
 <section class="slide" data-t="T+72">
   <div class="eyebrow">// 6 · tools</div>
   <h2>CLI o MCP: dos formas de darle<br><span class="hl">nuevos poderes</span>.</h2>
@@ -213,7 +256,7 @@ description: Escribe el reporte de gastos de un viaje. Úsalo cuando pidan un re
   <p class="sub wide">Regla práctica: primero CLI si existe. Agrega MCP cuando no hay, o el agent no tiene terminal. La lista de tools de cada MCP server cuesta context, así que conecta solo lo que la tarea necesita.</p>
 </section>
 
-<!-- 17 · T+80 · subagents -->
+<!-- 20 · T+80 · subagents -->
 <section class="slide dark" data-t="T+80">
   <div class="eyebrow">// 7 · subagents</div>
   <h2>Manda un helper con su<br>propio context <span class="hl">limpio</span>.</h2>
@@ -225,7 +268,7 @@ description: Escribe el reporte de gastos de un viaje. Úsalo cuando pidan un re
   <p class="sub wide">Define los tuyos como un archivo en el repo (Claude Code: <code>.claude/agents/reviewer.md</code>) con nombre, descripción, sus tools y sus instrucciones.</p>
 </section>
 
-<!-- 18 · T+88 · permissions -->
+<!-- 21 · T+88 · permissions -->
 <section class="slide" data-t="T+88">
   <div class="eyebrow">// 8 · permissions y commands</div>
   <h2>Decide qué corre solo<br>y qué necesita <span class="hl">tu sí</span>.</h2>
@@ -237,7 +280,7 @@ description: Escribe el reporte de gastos de un viaje. Úsalo cuando pidan un re
   <p class="sub wide">Empieza estricto y afloja con la confianza. El plan mode lee pero no edita. Los commands son prompts guardados que corres por nombre, como <code>/review</code>: las mismas palabras siempre.</p>
 </section>
 
-<!-- 19 · T+95 · compartir -->
+<!-- 22 · T+95 · compartir -->
 <section class="slide" data-t="T+95">
   <div class="eyebrow">// 9 · compartir tu setup</div>
   <h2>Tu setup es código.<br><span class="hl">Ponlo en el repo</span>.</h2>
@@ -251,7 +294,36 @@ description: Escribe el reporte de gastos de un viaje. Úsalo cuando pidan un re
   </div>
 </section>
 
-<!-- 20 · T+100 · tu turno -->
+<!-- 23 · T+98 · mismo repo, otro agent -->
+<section class="slide" data-t="T+98">
+  <div class="eyebrow">// 9 · compartir tu setup · antigravity</div>
+  <h2>El mismo repo,<br><span class="hl">otro agent</span>.</h2>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:2.4vw;align-items:start;">
+    <div class="tpl" style="white-space:pre;line-height:1.55;"><span class="y">Claude Code</span>
+mi-repo/
+  AGENTS.md
+  CLAUDE.md        ← @AGENTS.md
+  .mcp.json
+  .claude/
+    settings.json  ← permissions
+    skills/release/SKILL.md
+    commands/review.md
+    agents/reviewer.md</div>
+    <div class="tpl" style="white-space:pre;line-height:1.55;"><span class="y">Antigravity</span>
+mi-repo/
+  AGENTS.md        ← también lo lee
+  .agents/
+    rules/*.md     ← reglas extra
+    mcp_config.json
+    skills/release/SKILL.md
+    skills/review/SKILL.md ← /review
+
+  permissions: por usuario, en Settings</div>
+  </div>
+  <p class="sub wide">Misma idea, otra carpeta: .claude/ se vuelve .agents/. En Antigravity una skill también es el slash command, y los permissions se quedan con cada persona. Subagents: revisa la doc de Antigravity.</p>
+</section>
+
+<!-- 24 · T+100 · tu turno -->
 <section class="slide pop" data-t="T+100">
   <div class="eyebrow">// tu turno · 15 min</div>
   <h2>Deja tu proyecto<br>listo para agents.</h2>
@@ -263,7 +335,7 @@ description: Escribe el reporte de gastos de un viaje. Úsalo cuando pidan un re
   </ol>
 </section>
 
-<!-- 21 · T+115 · próxima -->
+<!-- 25 · T+115 · próxima -->
 <section class="slide dark" data-t="T+115">
   <div class="eyebrow">// martes 22 de diciembre</div>
   <h2>La próxima:<br>el <span class="hl">Software Factory</span>.</h2>

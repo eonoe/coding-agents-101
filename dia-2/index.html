@@ -202,6 +202,37 @@ description: Escribe el reporte de gastos de un viaje. Úsalo cuando
 3. Termina con quién le paga a quién para saldar.
 4. Verifica que los balances sumen cero. Si no, para y dilo.</code></pre>
     <p>Fíjate en el paso 4: la skill trae su propia verificación. SKILL.md es un formato compartido; cada agent lo lee desde su carpeta (Claude Code: <code>.claude/skills/</code>). Otro ejemplo en el kit: <a href="../files/brief-diario/SKILL.md">brief-diario</a>.</p>
+
+    <h3 id="estructura">Una skill no es una lista. Es un árbol.</h3>
+<pre><code>.claude/skills/release/
+  SKILL.md         ← name + description
+  changelog.md     ← sub-skill
+  version.md       ← sub-skill
+  deploy-check.md  ← sub-skill
+  scripts/
+    smoke-test.sh
+  references/
+    semver.md</code></pre>
+    <p>El agent la lee por capas: la description siempre está en el context, SKILL.md se abre cuando la tarea coincide, y cada sub-skill, script o reference solo cuando llega ese paso. Por eso una skill grande casi no ocupa context.</p>
+
+    <h3 id="skills-de-skills">En un setup más grande: skills dentro de skills</h3>
+    <div style="background:#0b0b10;border-radius:14px;padding:24px 20px;margin:16px 0;"><svg role="img" aria-label="La skill finance con cuatro skills debajo; para pagar facturas solo se carga accounts-payable" viewBox="0 0 1120 480" xmlns="http://www.w3.org/2000/svg" style="display:block;width:100%;height:auto;"><rect x="250" y="2" width="620" height="60" rx="30" fill="none" stroke="#ffffff" stroke-width="3" stroke-dasharray="10 8"/><text x="560" y="42" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="26" fill="#ffffff">“Paga las facturas de esta semana”</text><line x1="560" y1="62" x2="560" y2="112" stroke="#ffd400" stroke-width="5"/><rect x="350" y="112" width="420" height="112" rx="16" fill="#ffd400" stroke="#ffffff" stroke-width="4"/><text x="560" y="160" text-anchor="middle" font-family="Space Grotesk, Arial, sans-serif" font-size="40" font-weight="700" fill="#0b0b10">finance</text><text x="560" y="198" text-anchor="middle" font-family="JetBrains Mono, Courier New, monospace" font-size="20" fill="#0b0b10">SKILL.md · description</text><line x1="560" y1="224" x2="560" y2="272" stroke="#ffd400" stroke-width="5"/><line x1="131.0" y1="272" x2="989.0" y2="272" stroke="rgba(255,255,255,.38)" stroke-width="3"/><line x1="560" y1="272" x2="417.0" y2="272" stroke="#ffd400" stroke-width="5"/><line x1="131.0" y1="272" x2="131.0" y2="320" stroke="rgba(255,255,255,.38)" stroke-width="3"/><rect x="0" y="320" width="262" height="108" rx="14" fill="none" stroke="rgba(255,255,255,.38)" stroke-width="3"/><text x="131.0" y="362" text-anchor="middle" font-family="JetBrains Mono, Courier New, monospace" font-size="21" font-weight="700" fill="rgba(255,255,255,.6)">bookkeeping</text><text x="131.0" y="400" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="21" fill="rgba(255,255,255,.6)">libros y conciliación</text><text x="131.0" y="466" text-anchor="middle" font-family="JetBrains Mono, Courier New, monospace" font-size="19" font-weight="700" fill="rgba(255,255,255,.38)">no se carga</text><line x1="417.0" y1="272" x2="417.0" y2="320" stroke="#ffd400" stroke-width="5"/><rect x="286" y="320" width="262" height="108" rx="14" fill="#ffd400" stroke="#ffffff" stroke-width="4"/><text x="417.0" y="362" text-anchor="middle" font-family="JetBrains Mono, Courier New, monospace" font-size="21" font-weight="700" fill="#0b0b10">accounts-payable</text><text x="417.0" y="400" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="21" fill="#0b0b10">facturas por pagar</text><text x="417.0" y="466" text-anchor="middle" font-family="JetBrains Mono, Courier New, monospace" font-size="19" font-weight="700" fill="#ffd400">se carga</text><line x1="703.0" y1="272" x2="703.0" y2="320" stroke="rgba(255,255,255,.38)" stroke-width="3"/><rect x="572" y="320" width="262" height="108" rx="14" fill="none" stroke="rgba(255,255,255,.38)" stroke-width="3"/><text x="703.0" y="362" text-anchor="middle" font-family="JetBrains Mono, Courier New, monospace" font-size="21" font-weight="700" fill="rgba(255,255,255,.6)">accounts-receivable</text><text x="703.0" y="400" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="21" fill="rgba(255,255,255,.6)">cobros pendientes</text><text x="703.0" y="466" text-anchor="middle" font-family="JetBrains Mono, Courier New, monospace" font-size="19" font-weight="700" fill="rgba(255,255,255,.38)">no se carga</text><line x1="989.0" y1="272" x2="989.0" y2="320" stroke="rgba(255,255,255,.38)" stroke-width="3"/><rect x="858" y="320" width="262" height="108" rx="14" fill="none" stroke="rgba(255,255,255,.38)" stroke-width="3"/><text x="989.0" y="362" text-anchor="middle" font-family="JetBrains Mono, Courier New, monospace" font-size="21" font-weight="700" fill="rgba(255,255,255,.6)">reporting</text><text x="989.0" y="400" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="21" fill="rgba(255,255,255,.6)">cierre del mes</text><text x="989.0" y="466" text-anchor="middle" font-family="JetBrains Mono, Courier New, monospace" font-size="19" font-weight="700" fill="rgba(255,255,255,.38)">no se carga</text></svg></div>
+<pre><code>skills/finance/
+  SKILL.md                ← índice
+  bookkeeping.md
+  accounts-payable.md
+  accounts-receivable.md
+  reporting.md
+  scripts/</code></pre>
+    <p>Para empezar, una skill basta. Cuando tu setup crece, puede verse así: una skill grande (finance) con skills más pequeñas debajo. Para “paga las facturas de esta semana”, el agent lee la description de finance, abre su SKILL.md como índice y después solo accounts-payable. Lo demás nunca entra al context. Lo mismo con slides: una skill de presentaciones, con una parte para Google Slides y otra para PowerPoint.</p>
+
+    <h3 id="commands">Un command es un prompt que corres por nombre</h3>
+    <div class="grid">
+      <div class="card"><span class="k">tuyo</span><h3>Prompt guardado</h3><p><code>.claude/commands/review.md</code> se vuelve <code>/review</code> (o el equivalente en tu agent). Acepta argumentos: <code>/review src/split.js</code></p></div>
+      <div class="card"><span class="k">ya vienen</span><h3>Built-in</h3><p><code>/clear</code>, <code>/compact</code>, <code>/context</code>, <code>/mcp</code> y <code>/permissions</code>.</p></div>
+      <div class="card"><span class="k">la diferencia</span><h3>¿Command o skill?</h3><p>El command lo disparas tú. La skill la escoge el agent por su description.</p></div>
+    </div>
+    <p>Si siempre quieres decidir cuándo corre, hazlo command. Si el agent debe darse cuenta solo de cuándo aplica, hazlo skill.</p>
   </div>
 </section>
 
@@ -262,6 +293,31 @@ description: Escribe el reporte de gastos de un viaje. Úsalo cuando
       <tr><td><code>.env</code>, tokens, keys</td><td>Secrets</td><td>Nunca</td></tr>
     </table>
     <p>Para muchos repos: empaquétalo como plugin (Claude Code) que tu equipo instala, o guarda lo personal en un repo de dotfiles. Las rutas de arriba son de Claude Code; en otros agents AGENTS.md se comparte igual, y skills, MCP y permissions viven en sus propias carpetas de config.</p>
+
+    <h3 id="antigravity">El mismo repo, otro agent: Antigravity</h3>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px;">
+<pre><code># Claude Code
+mi-repo/
+  AGENTS.md
+  CLAUDE.md        ← @AGENTS.md
+  .mcp.json
+  .claude/
+    settings.json  ← permissions
+    skills/release/SKILL.md
+    commands/review.md
+    agents/reviewer.md</code></pre>
+<pre><code># Antigravity
+mi-repo/
+  AGENTS.md        ← también lo lee
+  .agents/
+    rules/*.md     ← reglas extra
+    mcp_config.json
+    skills/release/SKILL.md
+    skills/review/SKILL.md ← /review
+
+  permissions: por usuario, en Settings</code></pre>
+    </div>
+    <p>Misma idea, otra carpeta: <code>.claude/</code> se vuelve <code>.agents/</code>. En Antigravity una skill también es el slash command, y los permissions se quedan con cada persona, no van en el repo. Para subagents custom, revisa la <a href="https://antigravity.google/docs/skills">doc de Antigravity</a>.</p>
   </div>
 </section>
 
