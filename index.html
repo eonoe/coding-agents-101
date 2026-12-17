@@ -3,26 +3,31 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Coding Agents 101 - las cuatro sesiones</title>
-<meta name="description" content="Los cuatro días del workshop Coding Agents 101: prompts, comandos y glosario.">
+<title>Coding Agents 101 - las tres sesiones</title>
+<meta name="description" content="Los tres días del workshop Coding Agents 101: prompts, comandos y glosario.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23ffd400'/%3E%3Ctext x='16' y='21' font-family='monospace' font-size='14' font-weight='700' text-anchor='middle' fill='%230b0b10'%3ETL%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/kit.css">
+<style>
+@media(min-width:960px){.days{grid-template-columns:repeat(3,1fr);}}
+div.day::after{content:none;}
+div.day:hover{transform:none;box-shadow:5px 5px 0 var(--ink);}
+</style>
 </head>
 <body>
 
 <div class="marq" aria-hidden="true">
   <div class="marq-track">
-    <span>· coding agents 101 · cuatro sesiones · 13 al 22 de octubre · martes y jueves · 6:00 pm </span><span>· coding agents 101 · cuatro sesiones · 13 al 22 de octubre · martes y jueves · 6:00 pm </span>
+    <span>· coding agents 101 · tres sesiones · 15 al 22 de diciembre · martes y jueves · 6:00 pm </span><span>· coding agents 101 · tres sesiones · 15 al 22 de diciembre · martes y jueves · 6:00 pm </span>
   </div>
 </div>
 
 <header class="hero">
   <div class="wrap">
     <div class="tag">// coding agents 101</div>
-    <h1>Cuatro días.</h1>
+    <h1>Tres días.</h1>
     <p>Cada sesión tiene su página con los prompts de ese día. El kit tiene lo que no cambia: cómo instalar, el glosario y los archivos que te llevas.</p>
     <div class="meta">
       <a class="chip b" href="https://meet.google.com/qxk-zffm-ojo">Entrar por Meet →</a>
@@ -37,12 +42,12 @@
 <section class="sec" id="dias">
   <div class="wrap">
     <div class="eyebrow">// las sesiones</div>
-    <h2>Los cuatro días.</h2>
+    <h2>Los tres días.</h2>
     <p class="lead">La página de cada sesión se llena el día que toca. Si te pierdes una, la grabación queda abajo y la página se queda aquí para siempre.</p>
 
     <div class="days">
-      <a class="day" href="dia-1/" data-fecha="2026-10-13" data-ready="si">
-        <div class="n"><span>Día 1 · mar 13 oct</span></div>
+      <a class="day" href="dia-1/" data-fecha="2026-12-15" data-ready="si">
+        <div class="n"><span>Día 1 · mar 15 dic</span></div>
         <h3>Pon un coding agent a trabajar</h3>
         <p>El loop que corren todos: gather, act, verify. Lo instalamos y lo ponemos a hacer algo real en tu propio repo.</p>
         <div class="out">Sales con: un agent corriendo en tu repo, haciendo algo útil.</div>
@@ -55,22 +60,15 @@
         <div class="out">Sales con: tu repo listo para agents, con un AGENTS.md y tu primera skill.</div>
       </a>
 
-      <a class="day" href="dia-3/" data-fecha="2026-10-20" data-ready="si">
-        <div class="n"><span>Día 3 · mar 20 oct</span></div>
-        <h3>Revisar de verdad</h3>
-        <p>La habilidad no es escribir el prompt, es leer lo que te devolvió y empujarlo de vuelta. Revisamos un cambio en vivo y mergeamos la parte buena.</p>
-        <div class="out">Sales con: tu primer cambio hecho por un agent, revisado y mergeado.</div>
-      </a>
-
-      <a class="day" href="dia-4/" data-fecha="2026-10-22" data-ready="si">
-        <div class="n"><span>Día 4 · jue 22 oct</span></div>
-        <h3>Skills y MCP</h3>
-        <p>Lo que repites se vuelve una skill, y con MCP el agent alcanza lo que está fuera del repo. Al final, dónde no usarlo.</p>
-        <div class="out">Sales con: un workflow tuyo, y una idea clara de los límites.</div>
-      </a>
+      <div class="day" data-fecha="2026-12-22" data-ready="no">
+        <div class="n"><span>Día 3 · mar 22 dic</span></div>
+        <h3>El Software Factory</h3>
+        <p>Las piezas del día 2 (rules, skills, subagents, checks) se juntan en un solo Software Factory que un equipo chico puede correr.</p>
+        <div class="out">La página del día se llena antes de la sesión.</div>
+      </div>
     </div>
 
-    <div class="note"><strong>Lo que queda de cada sesión:</strong> día 1 - <a href="slides.html">los slides</a> y <a href="https://drive.google.com/file/d/1FacTuHcTMLsMlzFgMgjAr8sOLIMRYEvT/view">la grabación</a> · día 2 - <a href="dia-2/">la página del día</a> con <a href="slides-dia-2.html">los slides</a> · día 3 y 4 - los slides y la grabación se suben aquí después de cada sesión (<a href="slides-dia-3.html">slides del día 3</a>, <a href="slides-dia-4.html">del día 4</a>). Mientras tanto, la primera edición dejó grabado <a href="https://drive.google.com/file/d/1ig6rrP2Y2C8ew9OmKOpjUVClYRQc8CuW/view">el día 3</a>, con el mismo contenido. <strong>Del día 4 no hay video de esa edición, así que <a href="dia-4/">su página trae la sesión escrita completa</a></strong>, con el walkthrough del companion diario para Claude Code y para Antigravity.</div>
+    <div class="note"><strong>Lo que queda de cada sesión:</strong> día 1 - <a href="slides.html">los slides</a> y <a href="https://drive.google.com/file/d/1FacTuHcTMLsMlzFgMgjAr8sOLIMRYEvT/view">la grabación</a> · día 2 - <a href="dia-2/">la página del día</a> con <a href="slides-dia-2.html">los slides</a> · día 3 - la página, los slides y la grabación se suben aquí.</div>
 
     <div class="note"><strong>¿Primera vez aquí?</strong> Empieza por <a href="kit/">el kit</a>: ahí está cómo instalar tu coding agent, qué significa cada palabra, y el camino sin terminal si la línea de comandos no es lo tuyo.</div>
   </div>
@@ -80,7 +78,7 @@
   <div class="wrap">
     <div class="eyebrow">// lo que no cambia</div>
     <h2>El kit.</h2>
-    <p class="lead">Una sola página para los cuatro días. Si algo no depende de la sesión de hoy, vive aquí.</p>
+    <p class="lead">Una sola página para los tres días. Si algo no depende de la sesión de hoy, vive aquí.</p>
 
     <div class="grid">
       <div class="card">
@@ -113,8 +111,8 @@
 
 <footer class="foot">
   <div class="wrap">
-    <p><strong>Coding Agents 101</strong> - cuatro sesiones en vivo · martes y jueves, 13 al 22 de octubre, 6:00 PM (GMT-4)</p>
-    <p>Meet: <a href="https://meet.google.com/qxk-zffm-ojo">meet.google.com/qxk-zffm-ojo</a>, el mismo link sirve para las cuatro. Conéctate 5 minutos antes.</p>
+    <p><strong>Coding Agents 101</strong> - tres sesiones en vivo · martes y jueves, 15 al 22 de diciembre, 6:00 PM (GMT-4)</p>
+    <p>Meet: <a href="https://meet.google.com/qxk-zffm-ojo">meet.google.com/qxk-zffm-ojo</a>, el mismo link sirve para las tres. Conéctate 5 minutos antes.</p>
     <p style="margin-top:14px;">Grabamos todo. Si te pierdes una, te llega igual. · <a href="https://eonoe.github.io/">El workshop</a></p>
   </div>
 </footer>
