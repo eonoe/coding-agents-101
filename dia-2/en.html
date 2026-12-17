@@ -29,6 +29,7 @@
       <span class="chip">2 hours · intense</span>
       <a class="chip" href="../kit/en.html">The kit</a>
       <a class="chip" href="../slides-dia-2-en.html">The slides →</a>
+      <a class="chip" href="#lab">Follow-along lab ↓</a>
     </div>
   </div>
 </header>
@@ -44,6 +45,7 @@
     <a href="#subagents">7 · Subagents</a>
     <a href="#permissions">8 · Permissions</a>
     <a href="#compartir">9 · Sharing your setup</a>
+    <a href="#lab">Lab</a>
     <a href="#prompts">Prompts</a>
     <a href="../kit/en.html">The kit</a>
   </div>
@@ -322,6 +324,671 @@ my-repo/
   </div>
 </section>
 
+<!-- LAB -->
+<section class="sec" id="lab">
+  <div class="wrap">
+    <div class="eyebrow">// follow along</div>
+    <h2>Lab: follow it step by step.</h2>
+    <p class="lead">Everything we did live, from an empty folder. Each block says where to paste it: <strong>Terminal</strong> (your terminal, outside Claude; from Claude get there with <code>/exit</code>), <strong>Claude</strong> (the Claude Code prompt) or <strong>VS Code terminal</strong> (VS Code's Terminal panel, already inside demo-trip). Prompts are in English.</p>
+    <div class="note">We use Claude Code. In Codex, launch with <code>codex</code> instead of <code>claude</code>; in Antigravity, open the demo-trip folder and paste the same prompts into the agent. Slash commands differ a bit between agents. On Windows, use WSL or Git Bash for the terminal blocks.</div>
+    <h3 id="lab-0">0 · From zero</h3>
+    <p>Nothing installed or downloaded yet. Every grey block is one paste, nothing to edit.</p>
+    <div class="prompt">
+      <div class="prompt-head">
+        <span class="prompt-n">1</span>
+        <span class="prompt-t">Terminal</span>
+        <button class="copy" type="button">Copy</button>
+      </div>
+<pre><code>node --version &amp;&amp; git --version &amp;&amp; claude --version</code></pre>
+      <p class="prompt-why"><strong>What you see:</strong> Each line prints a version. Node must be 18 or newer. If <code>claude</code> is missing, run the block below and open a new terminal.</p>
+    </div>
+    <div class="prompt">
+      <div class="prompt-head">
+        <span class="prompt-n">2</span>
+        <span class="prompt-t">Terminal</span>
+        <button class="copy" type="button">Copy</button>
+      </div>
+<pre><code>curl -fsSL https://claude.ai/install.sh | bash</code></pre>
+      <p class="prompt-why"><strong>What you see:</strong> Only if Claude Code was missing. If Node or git is missing, install them from nodejs.org and git-scm.com.</p>
+    </div>
+    <div class="prompt">
+      <div class="prompt-head">
+        <span class="prompt-n">3</span>
+        <span class="prompt-t">Terminal</span>
+        <button class="copy" type="button">Copy</button>
+      </div>
+<pre><code>mkdir -p ~/demo-trip &amp;&amp; cd ~/demo-trip
+cat &gt; split.js &lt;&lt;'EOF'
+// Splits trip expenses between people.
+// Returns each person's balance: positive = others owe them, negative = they owe.
+function split(expenses, people) {
+  const total = expenses.reduce((sum, e) =&gt; sum + e.amount, 0);
+  const share = Math.round(total / people.length);
+  const paid = {};
+  for (const p of people) paid[p] = 0;
+  for (const e of expenses) paid[e.paidBy] += e.amount;
+  return people.map((p) =&gt; ({ person: p, paid: paid[p], balance: paid[p] - share }));
+}
+
+module.exports = { split };
+EOF
+cat &gt; split.test.js &lt;&lt;'EOF'
+const test = require('node:test');
+const assert = require('node:assert');
+const { split } = require('./split');
+
+test('everyone owes an equal share', () =&gt; {
+  const result = split([{ amount: 90, paidBy: 'Ana' }], ['Ana', 'Ben', 'Caro']);
+  assert.deepStrictEqual(result.map((r) =&gt; r.balance), [60, -30, -30]);
+});
+
+test('balances add up to zero', () =&gt; {
+  const result = split([{ amount: 100, paidBy: 'Ana' }], ['Ana', 'Ben', 'Caro']);
+  const sum = result.reduce((s, r) =&gt; s + r.balance, 0);
+  assert.strictEqual(Math.round(sum * 100), 0);
+});
+EOF
+cat &gt; index.js &lt;&lt;'EOF'
+const fs = require('node:fs');
+const { split } = require('./split');
+
+const file = process.argv[2] || 'trip.json';
+const trip = JSON.parse(fs.readFileSync(file, 'utf8'));
+console.log(trip.name);
+for (const r of split(trip.expenses, trip.people)) {
+  console.log(`${r.person}: paid ${r.paid}, balance ${r.balance}`);
+}
+EOF
+cat &gt; trip.json &lt;&lt;'EOF'
+{
+  "name": "Lisbon",
+  "people": ["Ana", "Ben", "Caro"],
+  "expenses": [
+    { "what": "Hotel", "amount": 100, "paidBy": "Ana" },
+    { "what": "Dinner", "amount": 45.5, "paidBy": "Ben" }
+  ]
+}
+EOF
+git init -q &amp;&amp; git add -A &amp;&amp; git commit -qm "start" &amp;&amp; git tag start
+node --test; node index.js</code></pre>
+      <p class="prompt-why"><strong>What you see:</strong> Creates <code>~/demo-trip</code> with a small trip expense splitter, makes the first commit and tags it <code>start</code>. At the end you see <code># fail 1</code> (a bug on purpose) and Ana 51, Ben -3.5, Caro -49. If git asks for your name: <code>git config --global user.name "Your Name"</code>, <code>git config --global user.email "you@email.com"</code>, then paste the block again.</p>
+    </div>
+    <div class="prompt">
+      <div class="prompt-head">
+        <span class="prompt-n">4</span>
+        <span class="prompt-t">Terminal</span>
+        <button class="copy" type="button">Copy</button>
+      </div>
+<pre><code>cd ~/demo-trip &amp;&amp; code . &amp;&amp; claude</code></pre>
+      <p class="prompt-why"><strong>What you see:</strong> VS Code opens the folder and Claude Code starts in the terminal. The first time it asks you to sign in and to trust the folder: say yes. In VS Code open Source Control to see every change as a diff, and the Terminal panel (Ctrl+`) for the blocks marked “VS Code terminal”. If <code>code</code> isn't found, open the demo-trip folder in VS Code by hand.</p>
+    </div>
+    <div class="prompt">
+      <div class="prompt-head">
+        <span class="prompt-n">5</span>
+        <span class="prompt-t">Claude</span>
+        <button class="copy" type="button">Copy</button>
+      </div>
+<pre><code>What files are in this project? Don't change anything.</code></pre>
+      <p class="prompt-why"><strong>What you see:</strong> It lists split.js, split.test.js, index.js and trip.json. Then type <code>/clear</code>.</p>
+    </div>
+    <h3 id="lab-1">1 · The loop</h3>
+    <div class="prompt">
+      <div class="prompt-head">
+        <span class="prompt-n">6</span>
+        <span class="prompt-t">Claude</span>
+        <button class="copy" type="button">Copy</button>
+      </div>
+<pre><code>Run the tests. One is failing. Fix it without changing the test, then run the tests again.</code></pre>
+      <p class="prompt-why"><strong>What you see:</strong> It runs <code>node --test</code> (Gather), reads split.js, edits it (Act), runs the tests again (Verify) and stops when they pass. If it asks permission to run the tests, pick Yes (not “don't ask again”: part 8 uses it).</p>
+    </div>
+    <div class="prompt">
+      <div class="prompt-head">
+        <span class="prompt-n">7</span>
+        <span class="prompt-t">VS Code terminal</span>
+        <button class="copy" type="button">Copy</button>
+      </div>
+<pre><code>node index.js</code></pre>
+      <p class="prompt-why"><strong>What you see:</strong> Balances now add up to zero. If it edited the test instead of the code: <code>git checkout .</code> and repeat the prompt adding “Never edit split.test.js.”</p>
+    </div>
+    <h3 id="lab-2">2 · Verification</h3>
+    <div class="prompt">
+      <div class="prompt-head">
+        <span class="prompt-n">8</span>
+        <span class="prompt-t">VS Code terminal</span>
+        <button class="copy" type="button">Copy</button>
+      </div>
+<pre><code>git commit -am "fix rounding"</code></pre>
+      <p class="prompt-why"><strong>What you see:</strong> Saves the fix from part 1.</p>
+    </div>
+    <div class="prompt">
+      <div class="prompt-head">
+        <span class="prompt-n">9</span>
+        <span class="prompt-t">Claude</span>
+        <button class="copy" type="button">Copy</button>
+      </div>
+<pre><code>/clear</code></pre>
+    </div>
+    <div class="prompt">
+      <div class="prompt-head">
+        <span class="prompt-n">10</span>
+        <span class="prompt-t">Claude</span>
+        <button class="copy" type="button">Copy</button>
+      </div>
+<pre><code>Add a currency field to trip.json and print it next to every amount. Just make the change.</code></pre>
+      <p class="prompt-why"><strong>What you see:</strong> Run A: it edits and says done, usually with no test and no run. Look at the diff.</p>
+    </div>
+    <div class="prompt">
+      <div class="prompt-head">
+        <span class="prompt-n">11</span>
+        <span class="prompt-t">VS Code terminal</span>
+        <button class="copy" type="button">Copy</button>
+      </div>
+<pre><code>git checkout . &amp;&amp; git clean -fd</code></pre>
+      <p class="prompt-why"><strong>What you see:</strong> Undoes run A.</p>
+    </div>
+    <div class="prompt">
+      <div class="prompt-head">
+        <span class="prompt-n">12</span>
+        <span class="prompt-t">Claude</span>
+        <button class="copy" type="button">Copy</button>
+      </div>
+<pre><code>/clear</code></pre>
+    </div>
+    <div class="prompt">
+      <div class="prompt-head">
+        <span class="prompt-n">13</span>
+        <span class="prompt-t">Claude</span>
+        <button class="copy" type="button">Copy</button>
+      </div>
+<pre><code>Add a currency field to trip.json and print it next to every amount. First add a test that fails, then make it pass, then run node --test and node index.js and show me the output.</code></pre>
+      <p class="prompt-why"><strong>What you see:</strong> Run B: a failing test first, then the fix, then both outputs. Same model, same task, now it proves its work.</p>
+    </div>
+    <h3 id="lab-3">3 · Context</h3>
+    <p>In Codex, <code>/status</code> shows how much context is left.</p>
+    <div class="prompt">
+      <div class="prompt-head">
+        <span class="prompt-n">14</span>
+        <span class="prompt-t">Claude</span>
+        <button class="copy" type="button">Copy</button>
+      </div>
+<pre><code>/context</code></pre>
+      <p class="prompt-why"><strong>What you see:</strong> The breakdown: system, tools, memory files, messages and free space.</p>
+    </div>
+    <div class="prompt">
+      <div class="prompt-head">
+        <span class="prompt-n">15</span>
+        <span class="prompt-t">Claude</span>
+        <button class="copy" type="button">Copy</button>
+      </div>
+<pre><code>Read every file in this folder and explain the project.</code></pre>
+    </div>
+    <div class="prompt">
+      <div class="prompt-head">
+        <span class="prompt-n">16</span>
+        <span class="prompt-t">Claude</span>
+        <button class="copy" type="button">Copy</button>
+      </div>
+<pre><code>/context</code></pre>
+      <p class="prompt-why"><strong>What you see:</strong> Messages grew.</p>
+    </div>
+    <div class="prompt">
+      <div class="prompt-head">
+        <span class="prompt-n">17</span>
+        <span class="prompt-t">Claude</span>
+        <button class="copy" type="button">Copy</button>
+      </div>
+<pre><code>/clear</code></pre>
+    </div>
+    <div class="prompt">
+      <div class="prompt-head">
+        <span class="prompt-n">18</span>
+        <span class="prompt-t">Claude</span>
+        <button class="copy" type="button">Copy</button>
+      </div>
+<pre><code>/context</code></pre>
+      <p class="prompt-why"><strong>What you see:</strong> Back to the baseline.</p>
+    </div>
+    <h3 id="lab-4">4 · AGENTS.md</h3>
+    <div class="prompt">
+      <div class="prompt-head">
+        <span class="prompt-n">19</span>
+        <span class="prompt-t">VS Code terminal</span>
+        <button class="copy" type="button">Copy</button>
+      </div>
+<pre><code>git checkout . &amp;&amp; git clean -fd</code></pre>
+      <p class="prompt-why"><strong>What you see:</strong> Undoes run B, to start clean.</p>
+    </div>
+    <div class="prompt">
+      <div class="prompt-head">
+        <span class="prompt-n">20</span>
+        <span class="prompt-t">Claude</span>
+        <button class="copy" type="button">Copy</button>
+      </div>
+<pre><code>/clear</code></pre>
+    </div>
+    <div class="prompt">
+      <div class="prompt-head">
+        <span class="prompt-n">21</span>
+        <span class="prompt-t">Claude</span>
+        <button class="copy" type="button">Copy</button>
+      </div>
+<pre><code>Create AGENTS.md for this project: commands, rules, and what done means. Under 20 lines.</code></pre>
+      <p class="prompt-why"><strong>What you see:</strong> AGENTS.md shows up in VS Code. Read it.</p>
+    </div>
+    <div class="prompt">
+      <div class="prompt-head">
+        <span class="prompt-n">22</span>
+        <span class="prompt-t">VS Code terminal</span>
+        <button class="copy" type="button">Copy</button>
+      </div>
+<pre><code>cat &gt; AGENTS.md &lt;&lt;'EOF'
+# AGENTS.md
+Trip expense splitter. Node 20, no dependencies.
+
+## Commands
+- Run: node index.js trip.json
+- Test: node --test
+
+## Rules
+- Money is integer cents. Never floats.
+- Every change gets a test.
+- Don't edit the tests to make them pass.
+
+## Done means
+node --test passes and node index.js still runs.
+EOF
+echo "@AGENTS.md" &gt; CLAUDE.md
+echo "@AGENTS.md" &gt; CLAUDE.md</code></pre>
+      <p class="prompt-why"><strong>What you see:</strong> Replaces it with the class version and creates CLAUDE.md, one line pointing to AGENTS.md (Claude Code reads CLAUDE.md; Codex and Antigravity read AGENTS.md directly).</p>
+    </div>
+    <div class="prompt">
+      <div class="prompt-head">
+        <span class="prompt-n">23</span>
+        <span class="prompt-t">Claude</span>
+        <button class="copy" type="button">Copy</button>
+      </div>
+<pre><code>/clear</code></pre>
+    </div>
+    <div class="prompt">
+      <div class="prompt-head">
+        <span class="prompt-n">24</span>
+        <span class="prompt-t">Claude</span>
+        <button class="copy" type="button">Copy</button>
+      </div>
+<pre><code>Add a currency field to trip.json and print it next to every amount.</code></pre>
+      <p class="prompt-why"><strong>What you see:</strong> Nobody asked for a test, and it still writes one and runs <code>node --test</code>. That's the file working.</p>
+    </div>
+    <h3 id="lab-5">5 · Memory and company brain</h3>
+    <div class="prompt">
+      <div class="prompt-head">
+        <span class="prompt-n">25</span>
+        <span class="prompt-t">Claude</span>
+        <button class="copy" type="button">Copy</button>
+      </div>
+<pre><code>From now on, when you finish a task, end with a one-line list of the files you changed.</code></pre>
+    </div>
+    <div class="prompt">
+      <div class="prompt-head">
+        <span class="prompt-n">26</span>
+        <span class="prompt-t">Claude</span>
+        <button class="copy" type="button">Copy</button>
+      </div>
+<pre><code>Add a comment at the top of index.js explaining how to run it.</code></pre>
+      <p class="prompt-why"><strong>What you see:</strong> It ends with the list of files.</p>
+    </div>
+    <div class="prompt">
+      <div class="prompt-head">
+        <span class="prompt-n">27</span>
+        <span class="prompt-t">Claude</span>
+        <button class="copy" type="button">Copy</button>
+      </div>
+<pre><code>/clear</code></pre>
+    </div>
+    <div class="prompt">
+      <div class="prompt-head">
+        <span class="prompt-n">28</span>
+        <span class="prompt-t">Claude</span>
+        <button class="copy" type="button">Copy</button>
+      </div>
+<pre><code>Add a comment at the top of split.js explaining what it returns.</code></pre>
+      <p class="prompt-why"><strong>What you see:</strong> No list. It forgot.</p>
+    </div>
+    <div class="prompt">
+      <div class="prompt-head">
+        <span class="prompt-n">29</span>
+        <span class="prompt-t">VS Code terminal</span>
+        <button class="copy" type="button">Copy</button>
+      </div>
+<pre><code>echo "- When you finish a task, end with a one-line list of the files you changed." &gt;&gt; AGENTS.md</code></pre>
+    </div>
+    <div class="prompt">
+      <div class="prompt-head">
+        <span class="prompt-n">30</span>
+        <span class="prompt-t">Claude</span>
+        <button class="copy" type="button">Copy</button>
+      </div>
+<pre><code>/clear</code></pre>
+    </div>
+    <div class="prompt">
+      <div class="prompt-head">
+        <span class="prompt-n">31</span>
+        <span class="prompt-t">Claude</span>
+        <button class="copy" type="button">Copy</button>
+      </div>
+<pre><code>Add a comment at the top of split.test.js explaining what it tests.</code></pre>
+      <p class="prompt-why"><strong>What you see:</strong> The list is back, now from AGENTS.md.</p>
+    </div>
+    <div class="prompt">
+      <div class="prompt-head">
+        <span class="prompt-n">32</span>
+        <span class="prompt-t">Claude</span>
+        <button class="copy" type="button">Copy</button>
+      </div>
+<pre><code>/clear</code></pre>
+    </div>
+    <div class="prompt">
+      <div class="prompt-head">
+        <span class="prompt-n">33</span>
+        <span class="prompt-t">Claude</span>
+        <button class="copy" type="button">Copy</button>
+      </div>
+<pre><code>Why do we store money in integer cents in this project?</code></pre>
+      <p class="prompt-why"><strong>What you see:</strong> A generic guess.</p>
+    </div>
+    <div class="prompt">
+      <div class="prompt-head">
+        <span class="prompt-n">34</span>
+        <span class="prompt-t">VS Code terminal</span>
+        <button class="copy" type="button">Copy</button>
+      </div>
+<pre><code>mkdir -p docs &amp;&amp; cat &gt; docs/decisions.md &lt;&lt;'EOF'
+# Decisions
+- 2026-12-10: Money is integer cents. Floats lost cents in the Lisbon report. Owner: Noe.
+- 2026-12-12: Reports are Markdown, not Excel, so they diff in git.
+- 2026-12-14: No new dependencies without asking.
+EOF
+echo "- Decisions and their reasons: docs/decisions.md" &gt;&gt; AGENTS.md</code></pre>
+      <p class="prompt-why"><strong>What you see:</strong> Creates docs/decisions.md and points to it from AGENTS.md.</p>
+    </div>
+    <div class="prompt">
+      <div class="prompt-head">
+        <span class="prompt-n">35</span>
+        <span class="prompt-t">Claude</span>
+        <button class="copy" type="button">Copy</button>
+      </div>
+<pre><code>/clear</code></pre>
+    </div>
+    <div class="prompt">
+      <div class="prompt-head">
+        <span class="prompt-n">36</span>
+        <span class="prompt-t">Claude</span>
+        <button class="copy" type="button">Copy</button>
+      </div>
+<pre><code>Why do we store money in integer cents in this project?</code></pre>
+      <p class="prompt-why"><strong>What you see:</strong> It answers from docs/decisions.md and names the file.</p>
+    </div>
+    <h3 id="lab-6">6 · Skills</h3>
+    <p>In Codex or Antigravity the same SKILL.md goes in their own folder (<code>.agents/skills/</code> in Antigravity).</p>
+    <div class="prompt">
+      <div class="prompt-head">
+        <span class="prompt-n">37</span>
+        <span class="prompt-t">VS Code terminal</span>
+        <button class="copy" type="button">Copy</button>
+      </div>
+<pre><code>mkdir -p .claude/skills/trip-report &amp;&amp; cat &gt; .claude/skills/trip-report/SKILL.md &lt;&lt;'EOF'
+---
+name: trip-report
+description: Writes the expense report for a trip. Use when asked for a trip report or summary.
+---
+1. Run: node index.js &lt;trip file&gt;
+2. Write reports/&lt;trip name&gt;.md with a table: person | paid | balance
+3. End with who pays whom to settle up.
+4. Check balances add up to zero. If not, stop and say so.
+EOF</code></pre>
+      <p class="prompt-why"><strong>What you see:</strong> Creates the trip-report skill.</p>
+    </div>
+    <div class="prompt">
+      <div class="prompt-head">
+        <span class="prompt-n">38</span>
+        <span class="prompt-t">Claude</span>
+        <button class="copy" type="button">Copy</button>
+      </div>
+<pre><code>/clear</code></pre>
+    </div>
+    <div class="prompt">
+      <div class="prompt-head">
+        <span class="prompt-n">39</span>
+        <span class="prompt-t">Claude</span>
+        <button class="copy" type="button">Copy</button>
+      </div>
+<pre><code>Make the report for the Lisbon trip.</code></pre>
+      <p class="prompt-why"><strong>What you see:</strong> It picks up trip-report by itself and writes reports/Lisbon.md. Open it: step 4 is the check. If it doesn't use the skill: <code>/exit</code>, <code>claude</code> and paste again, or say “Use the trip-report skill”.</p>
+    </div>
+    <div class="prompt">
+      <div class="prompt-head">
+        <span class="prompt-n">40</span>
+        <span class="prompt-t">VS Code terminal</span>
+        <button class="copy" type="button">Copy</button>
+      </div>
+<pre><code>cat &gt; .claude/skills/trip-report/checks.md &lt;&lt;'EOF'
+# Checks
+- Balances add up to zero. If not, stop and say so.
+EOF
+cat &gt; .claude/skills/trip-report/SKILL.md &lt;&lt;'EOF'
+---
+name: trip-report
+description: Writes the expense report for a trip. Use when asked for a trip report or summary.
+---
+1. Run: node index.js &lt;trip file&gt;
+2. Write reports/&lt;trip name&gt;.md with a table: person | paid | balance
+3. End with who pays whom to settle up.
+4. Run the checks in checks.md.
+EOF</code></pre>
+      <p class="prompt-why"><strong>What you see:</strong> Optional: moves the check into its own file. Repeat the prompt and notice it opens checks.md only at the last step.</p>
+    </div>
+    <h3 id="lab-7">7 · CLI vs MCP</h3>
+    <div class="prompt">
+      <div class="prompt-head">
+        <span class="prompt-n">41</span>
+        <span class="prompt-t">Claude</span>
+        <button class="copy" type="button">Copy</button>
+      </div>
+<pre><code>Show me the last 5 commits and which files each one touched.</code></pre>
+      <p class="prompt-why"><strong>What you see:</strong> It runs <code>git log --stat</code>. No setup.</p>
+    </div>
+    <div class="prompt">
+      <div class="prompt-head">
+        <span class="prompt-n">42</span>
+        <span class="prompt-t">Claude</span>
+        <button class="copy" type="button">Copy</button>
+      </div>
+<pre><code>/exit</code></pre>
+    </div>
+    <div class="prompt">
+      <div class="prompt-head">
+        <span class="prompt-n">43</span>
+        <span class="prompt-t">Terminal</span>
+        <button class="copy" type="button">Copy</button>
+      </div>
+<pre><code>claude mcp add --scope project --transport http context7 https://mcp.context7.com/mcp &amp;&amp; claude</code></pre>
+      <p class="prompt-why"><strong>What you see:</strong> Adds the context7 MCP server to the project (.mcp.json) and restarts Claude. If it asks whether to use context7, say yes.</p>
+    </div>
+    <div class="prompt">
+      <div class="prompt-head">
+        <span class="prompt-n">44</span>
+        <span class="prompt-t">Claude</span>
+        <button class="copy" type="button">Copy</button>
+      </div>
+<pre><code>/mcp</code></pre>
+      <p class="prompt-why"><strong>What you see:</strong> context7 connected. Press Esc.</p>
+    </div>
+    <div class="prompt">
+      <div class="prompt-head">
+        <span class="prompt-n">45</span>
+        <span class="prompt-t">Claude</span>
+        <button class="copy" type="button">Copy</button>
+      </div>
+<pre><code>Use context7 to check the current Node docs for node:test and tell me how to skip one test.</code></pre>
+    </div>
+    <div class="prompt">
+      <div class="prompt-head">
+        <span class="prompt-n">46</span>
+        <span class="prompt-t">Claude</span>
+        <button class="copy" type="button">Copy</button>
+      </div>
+<pre><code>/context</code></pre>
+      <p class="prompt-why"><strong>What you see:</strong> The MCP tools now take space. Open .mcp.json in VS Code.</p>
+    </div>
+    <h3 id="lab-8">8 · Subagents and permissions</h3>
+    <p>In Codex: <code>/approvals</code>. In Antigravity: its agent settings.</p>
+    <div class="prompt">
+      <div class="prompt-head">
+        <span class="prompt-n">47</span>
+        <span class="prompt-t">Claude</span>
+        <button class="copy" type="button">Copy</button>
+      </div>
+<pre><code>Add a --total flag to index.js that also prints the trip total. Don't commit.</code></pre>
+      <p class="prompt-why"><strong>What you see:</strong> An uncommitted change, so there's something to review.</p>
+    </div>
+    <div class="prompt">
+      <div class="prompt-head">
+        <span class="prompt-n">48</span>
+        <span class="prompt-t">Claude</span>
+        <button class="copy" type="button">Copy</button>
+      </div>
+<pre><code>Use a subagent to review the uncommitted changes for bugs and missing tests. Have it report back in five bullets. Don't edit anything.</code></pre>
+      <p class="prompt-why"><strong>What you see:</strong> A subagent runs and only the five-bullet summary comes back.</p>
+    </div>
+    <div class="prompt">
+      <div class="prompt-head">
+        <span class="prompt-n">49</span>
+        <span class="prompt-t">VS Code terminal</span>
+        <button class="copy" type="button">Copy</button>
+      </div>
+<pre><code>mkdir -p .claude/agents &amp;&amp; cat &gt; .claude/agents/reviewer.md &lt;&lt;'EOF'
+---
+name: reviewer
+description: Reviews uncommitted changes for bugs and missing tests. Use after any change.
+tools: Read, Grep, Glob, Bash
+---
+You review diffs. Run git diff and node --test. Report bugs first, then missing tests, in at most five bullets. Never edit files.
+EOF</code></pre>
+      <p class="prompt-why"><strong>What you see:</strong> The reusable version, as a file in the repo.</p>
+    </div>
+    <div class="prompt">
+      <div class="prompt-head">
+        <span class="prompt-n">50</span>
+        <span class="prompt-t">Claude</span>
+        <button class="copy" type="button">Copy</button>
+      </div>
+<pre><code>/permissions</code></pre>
+      <p class="prompt-why"><strong>What you see:</strong> Add <code>Bash(node --test:*)</code> as Allow and <code>Read(./.env)</code> as Deny. Press Esc.</p>
+    </div>
+    <div class="prompt">
+      <div class="prompt-head">
+        <span class="prompt-n">51</span>
+        <span class="prompt-t">Claude</span>
+        <button class="copy" type="button">Copy</button>
+      </div>
+<pre><code>Run the tests.</code></pre>
+      <p class="prompt-why"><strong>What you see:</strong> It runs with no permission prompt.</p>
+    </div>
+    <div class="prompt">
+      <div class="prompt-head">
+        <span class="prompt-n">52</span>
+        <span class="prompt-t">Claude</span>
+        <button class="copy" type="button">Copy</button>
+      </div>
+<pre><code>Plan how to support splitting by percentages.</code></pre>
+      <p class="prompt-why"><strong>What you see:</strong> Before pasting, press Shift+Tab until it says plan mode. You get a plan, no edits. Shift+Tab back to normal.</p>
+    </div>
+    <div class="prompt">
+      <div class="prompt-head">
+        <span class="prompt-n">53</span>
+        <span class="prompt-t">VS Code terminal</span>
+        <button class="copy" type="button">Copy</button>
+      </div>
+<pre><code>mkdir -p .claude/commands &amp;&amp; echo "Review the uncommitted changes. List bugs first, then missing tests. Do not edit files." &gt; .claude/commands/review.md</code></pre>
+      <p class="prompt-why"><strong>What you see:</strong> A command: a saved prompt you run by name.</p>
+    </div>
+    <div class="prompt">
+      <div class="prompt-head">
+        <span class="prompt-n">54</span>
+        <span class="prompt-t">Claude</span>
+        <button class="copy" type="button">Copy</button>
+      </div>
+<pre><code>/review</code></pre>
+      <p class="prompt-why"><strong>What you see:</strong> A review, no edits. If /review isn't found: <code>/exit</code>, <code>claude</code> and try again.</p>
+    </div>
+    <h3 id="lab-9">9 · Sharing the setup</h3>
+    <div class="prompt">
+      <div class="prompt-head">
+        <span class="prompt-n">55</span>
+        <span class="prompt-t">VS Code terminal</span>
+        <button class="copy" type="button">Copy</button>
+      </div>
+<pre><code>cat &gt; .claude/settings.json &lt;&lt;'EOF'
+{
+  "permissions": {
+    "allow": ["Bash(node --test:*)", "Bash(node index.js:*)"],
+    "deny": ["Read(./.env)"]
+  }
+}
+EOF
+printf '.env\n.claude/settings.local.json\n' &gt; .gitignore
+git add -A &amp;&amp; git commit -m "agent setup"
+printf '.env\n.claude/settings.local.json\n' &gt; .gitignore
+git add -A &amp;&amp; git commit -m "agent setup"</code></pre>
+      <p class="prompt-why"><strong>What you see:</strong> Team permissions, .gitignore and one commit with the whole setup. Look at the tree in VS Code: AGENTS.md, CLAUDE.md, docs, .claude, .mcp.json, .gitignore.</p>
+    </div>
+    <div class="prompt">
+      <div class="prompt-head">
+        <span class="prompt-n">56</span>
+        <span class="prompt-t">Claude</span>
+        <button class="copy" type="button">Copy</button>
+      </div>
+<pre><code>/exit</code></pre>
+    </div>
+    <div class="prompt">
+      <div class="prompt-head">
+        <span class="prompt-n">57</span>
+        <span class="prompt-t">Terminal</span>
+        <button class="copy" type="button">Copy</button>
+      </div>
+<pre><code>T=~/teammate-$(date +%H%M%S) &amp;&amp; git clone ~/demo-trip $T &amp;&amp; cd $T &amp;&amp; claude</code></pre>
+      <p class="prompt-why"><strong>What you see:</strong> The teammate test: a fresh clone, as if you were someone else. If it asks about context7, say yes.</p>
+    </div>
+    <div class="prompt">
+      <div class="prompt-head">
+        <span class="prompt-n">58</span>
+        <span class="prompt-t">Claude</span>
+        <button class="copy" type="button">Copy</button>
+      </div>
+<pre><code>Make the report for the Lisbon trip.</code></pre>
+      <p class="prompt-why"><strong>What you see:</strong> Same skill, same table, same check.</p>
+    </div>
+    <h3 id="lab-10">10 · Your turn</h3>
+    <p>Now in your own repo: <code>cd</code> into your project, <code>claude</code>, and paste this.</p>
+    <div class="prompt">
+      <div class="prompt-head">
+        <span class="prompt-n">59</span>
+        <span class="prompt-t">Claude</span>
+        <button class="copy" type="button">Copy</button>
+      </div>
+<pre><code>Read this repo and draft an AGENTS.md under 25 lines: how to build, test and run, the conventions you see, what not to touch, and what done means. Ask me about anything you can't infer.</code></pre>
+      <p class="prompt-why"><strong>What you see:</strong> Then: fresh session, one real task, does it run the check? Turn one repeated task into a skill. Commit the setup.</p>
+    </div>
+    <div class="prompt">
+      <div class="prompt-head">
+        <span class="prompt-n">60</span>
+        <span class="prompt-t">Terminal</span>
+        <button class="copy" type="button">Copy</button>
+      </div>
+<pre><code>cd ~/demo-trip &amp;&amp; git reset --hard start &amp;&amp; git clean -fdx</code></pre>
+      <p class="prompt-why"><strong>What you see:</strong> To start the lab over any time: puts demo-trip back to how it was in part 0.</p>
+    </div>
+  </div>
+</section>
 <!-- PROMPTS -->
 <section class="sec" id="prompts">
   <div class="wrap">
