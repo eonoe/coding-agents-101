@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Coding Agents 101 - Session 1 · slides</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23ffd400'/%3E%3Ctext x='16' y='21' font-family='monospace' font-size='14' font-weight='700' text-anchor='middle' fill='%230b0b10'%3ETL%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/slides.css">
+</head>
+<body>
+
+<!-- 1 · pre -->
+<section class="slide on pop" data-t="pre">
+  <div class="eyebrow">// coding agents 101 · session 1 of 3</div>
+  <h1>Put a coding agent<br>to work.</h1>
+  <p class="sub wide">Two hours. By the end you have an agent running in your repo and you know why it worked.</p>
+</section>
+
+<!-- 2 · T+0 -->
+<section class="slide" data-t="T+0">
+  <div class="eyebrow">// one letter in the chat · no explanation</div>
+  <h2>Where are you<br>right now?</h2>
+  <div class="poll">
+    <div class="opt"><span class="k">A</span><span>Installed, signed in, and I already asked it something about a file.</span></div>
+    <div class="opt"><span class="k">B</span><span>Installed, but I can't sign in or it gives me an error.</span></div>
+    <div class="opt"><span class="k">C</span><span>I didn't install anything.</span></div>
+    <div class="opt"><span class="k">D</span><span>I have the agent, but no repo to work with.</span></div>
+    <div class="opt"><span class="k">E</span><span>The terminal isn't my thing.</span></div>
+  </div>
+</section>
+
+<!-- 3 · T+5 -->
+<section class="slide blue" data-t="T+5">
+  <div class="eyebrow">// keep it open the whole session</div>
+  <h2>Everything is here.</h2>
+  <div class="url">eonoe.github.io/<wbr>coding-agents-101/kit/en.html</div>
+  <p class="sub wide">The commands, the prompts, the glossary and the no-terminal path. If you get lost at any point, come back here.</p>
+</section>
+
+<!-- 4 · T+5 -->
+<section class="slide" data-t="T+5">
+  <div class="eyebrow">// the whole difference</div>
+  <h2>Autocomplete predicts.<br>An agent runs a <span class="hl">loop</span>.</h2>
+  <div class="loop">
+    <div class="step"><span class="n">01 · gather</span><h3>Gather context</h3><p>Reads files, searches, runs commands to understand where it stands.</p></div>
+    <div class="step"><span class="n">02 · act</span><h3>Act</h3><p>Writes, edits, runs. This is where it asks for permission.</p></div>
+    <div class="step"><span class="n">03 · verify</span><h3>Verify</h3><p>Runs what it wrote and checks whether it worked. The step everyone skips.</p></div>
+  </div>
+</section>
+
+<!-- 5 · T+5 -->
+<section class="slide" data-t="T+5">
+  <div class="eyebrow">// house rule</div>
+  <h2>I don't debug installs<br>on screen.</h2>
+  <p class="sub wide">If you get an error, it goes to the rescue room and we keep going. Only exception: if three or more people have the same error, it's everyone's problem and we look at it here.</p>
+</section>
+
+<!-- 6 · T+8 -->
+<section class="slide dark" data-t="T+8">
+  <div class="eyebrow">// when something goes wrong</div>
+  <h2>The diagnosis<br>always starts the same way.</h2>
+  <ol class="big">
+    <li>Did the <strong>gather</strong> fail? It didn't read what it needed.</li>
+    <li>Did the <strong>act</strong> fail? It read well but did it wrong.</li>
+    <li>Did the <strong>verify</strong> fail? It did it wrong and didn't notice.</li>
+  </ol>
+  <p class="sub wide">It's almost always the gather. That's Thursday's session.</p>
+</section>
+
+<!-- 7 · T+20 -->
+<section class="slide" data-t="T+20">
+  <div class="eyebrow">// install just one · the one that already works for you</div>
+  <h2>Pick one and go.</h2>
+  <div class="setups">
+    <div class="su best">
+      <div class="h">1 · Claude Code</div>
+      <div class="w">The reference one. Paid Claude plan.</div>
+      <span class="c">curl -fsSL https://claude.ai/install.sh | bash</span>
+    </div>
+    <div class="su">
+      <div class="h">2 · Antigravity CLI</div>
+      <div class="w">Free. Just a Google account.</div>
+      <span class="c">curl -fsSL https://antigravity.google/cli/install.sh | bash</span>
+    </div>
+    <div class="su">
+      <div class="h">3 · Codex CLI</div>
+      <div class="w">If you have ChatGPT Plus, Pro or Business.</div>
+      <span class="c">npm i -g @openai/codex</span>
+    </div>
+    <div class="su">
+      <div class="h">4 · opencode or Pi</div>
+      <div class="w">If you already have API keys.</div>
+      <span class="c">curl -fsSL https://opencode.ai/install | bash</span>
+    </div>
+  </div>
+  <p class="sub" style="max-width:60ch;">The acid test: open it inside a project and ask it to explain a file. <strong>If it answers, you're ready.</strong></p>
+</section>
+
+<!-- 8 · T+32 -->
+<section class="slide dark" data-t="T+32">
+  <div class="eyebrow">// why there are so many names</div>
+  <h2>Four layers<br>that get mixed up.</h2>
+  <div class="stack">
+    <div><span class="lbl">lab</span><span class="val">Anthropic · OpenAI · Google</span></div>
+    <div><span class="lbl">model</span><span class="val">Opus · GPT · Gemini</span></div>
+    <div><span class="lbl">agent</span><span class="val">the loop + the tools</span></div>
+    <div><span class="lbl">interface</span><span class="val">terminal · GUI · IDE</span></div>
+  </div>
+  <p class="sub wide">What you learn today lives in the agent layer, the one that doesn't change when you switch providers.</p>
+</section>
+
+<!-- 9 · T+32 -->
+<section class="slide" data-t="T+32">
+  <div class="eyebrow">// for any new tool</div>
+  <h2>Five questions<br>and you know your way around.</h2>
+  <ol class="big">
+    <li>Where do I type?</li>
+    <li>Where do I see what it's doing?</li>
+    <li>Where does it ask for permission?</li>
+    <li>Where do I see the diff?</li>
+    <li>How do I reset it?</li>
+  </ol>
+</section>
+
+<!-- 10 · T+44 -->
+<section class="slide" data-t="T+44">
+  <div class="eyebrow">// vocabulary · just seven</div>
+  <h2>The words that<br>change what you write.</h2>
+  <div class="terms">
+    <div class="term"><span class="t">agent</span><span class="d">runs the loop with real tools</span></div>
+    <div class="term"><span class="t">context</span><span class="d">what it can see now, not what's in your repo</span></div>
+    <div class="term"><span class="t">model</span><span class="d">the brain; you can swap it</span></div>
+    <div class="term"><span class="t">tools</span><span class="d">Read, Edit, Bash, Search</span></div>
+    <div class="term"><span class="t">permission</span><span class="d">what it does without asking you</span></div>
+    <div class="term"><span class="t">session</span><span class="d">the conversation; when it gets tangled, reset</span></div>
+    <div class="term"><span class="t">plan mode</span><span class="d">only reads and proposes, doesn't touch</span></div>
+  </div>
+</section>
+
+<!-- 11 · T+44 -->
+<section class="slide dark" data-t="T+44">
+  <div class="eyebrow">// parking lot</div>
+  <h2>Not today,<br>on purpose.</h2>
+  <ul class="big">
+    <li><strong>context window</strong> and <strong>tokens</strong> - Thursday, once you've felt them</li>
+    <li><strong>MCP</strong> and <strong>subagents</strong> - also Thursday</li>
+  </ul>
+  <p class="sub wide">They're real and useful. But today they don't change anything you're going to write.</p>
+</section>
+
+<!-- 12 · T+44 -->
+<section class="slide pop" data-t="T+44">
+  <div class="eyebrow">// before you touch your repo</div>
+  <h2>Two rules,<br>no exceptions.</h2>
+  <div class="rules">
+    <div class="rl"><h3>1 · New branch</h3><p style="margin-bottom:1.2vh;">Any disaster becomes a non-event.</p><span class="cmd">git checkout -b agent-session-1</span></div>
+    <div class="rl"><h3>2 · No auto-accept</h3><p>Read every permission. Today's point is to <em>see</em> the loop, and auto-accept is exactly what hides it.</p></div>
+  </div>
+</section>
+
+<!-- 13 · T+50 -->
+<section class="slide blue" data-t="T+50">
+  <div class="eyebrow">// five minutes</div>
+  <h2>Break.<br>Back at 6:55.</h2>
+  <p class="sub wide">Get up from the chair. You do the work in the second hour, not me.</p>
+  <p class="sub wide" style="margin-top:3vh;">Stuck on the install? Message me in the chat now and we'll sort it out right here.</p>
+</section>
+
+<!-- 14 · T+55 -->
+<section class="slide" data-t="T+55">
+  <div class="eyebrow">// hour 2</div>
+  <h2>Three prompts,<br>not one.</h2>
+  <div class="loop">
+    <div class="step"><span class="n">p1 · gather</span><h3>Make it read</h3><p>It explores and touches nothing. Ends with: <em>tell me which files you read</em>.</p></div>
+    <div class="step"><span class="n">p2 · act</span><h3>Make it write</h3><p>ONBOARDING.md. Whatever it can't verify goes under <em>## Unconfirmed</em>.</p></div>
+    <div class="step"><span class="n">p3 · verify</span><h3>Make it check</h3><p>As a hostile reviewer, citing file and line.</p></div>
+  </div>
+  <p class="sub wide">One big prompt gives you back a black box. Three let you see the loop.</p>
+</section>
+
+<!-- 15 · T+55 -->
+<section class="slide dark" data-t="T+55">
+  <div class="eyebrow">// three things before we start</div>
+  <h2>So nobody<br>gets left out.</h2>
+  <ul class="big">
+    <li><strong>Your code is yours.</strong> If it's your company's and you'd rather not show it, use <code>example/</code> from the kit. It's a professional call, not an excuse.</li>
+    <li><strong>Write in whatever language you want.</strong> The agent doesn't care.</li>
+    <li><strong>Feels too short?</strong> The kit has B1, the hard version.</li>
+  </ul>
+</section>
+
+<!-- 16 · T+95 -->
+<section class="slide blue" data-t="T+95">
+  <div class="eyebrow">// what you report</div>
+  <h2>One thing<br>the agent got wrong.</h2>
+  <p class="sub wide">Just one. Everybody finds one, and that's exactly what we want to see.</p>
+  <div class="tpl"><span class="y">[name]</span> | task A or B | ✅ / ⚠️ / ❌ | <span class="y">ONE thing it got wrong</span></div>
+</section>
+
+<!-- 17 · T+98 -->
+<section class="slide pop" data-t="T+98">
+  <div class="eyebrow">// three minutes each · I'll cut you off and it's not personal</div>
+  <h2>Answer these three.</h2>
+  <ol class="big">
+    <li>What did you ask it?</li>
+    <li>What did it do?</li>
+    <li>Where did it lie to you?</li>
+  </ol>
+</section>
+
+<!-- 18 · T+116 -->
+<section class="slide dark" data-t="T+116">
+  <div class="eyebrow">// for Thursday</div>
+  <h2>Run <span class="hl">P1</span><br>on another repo.</h2>
+  <p class="sub wide">Ideally a bigger, uglier one. Look at the list of files it says it read, and bring it on Thursday.</p>
+  <p class="sub wide" style="margin-top:3.5vh;">Session 2: why that list is almost never the one you expected.</p>
+</section>
+
+<!-- 19 · T+116 -->
+<section class="slide pop" data-t="T+116">
+  <div class="eyebrow">// Thursday, same time, same link</div>
+  <h2>See you<br>on Thursday.</h2>
+  <div class="url">eonoe.github.io/<wbr>coding-agents-101/en.html</div>
+  <p class="sub" style="max-width:48ch;">The recording comes to your email. The kit stays up for every session.</p>
+</section>
+
+<div class="bar" id="bar"></div>
+<div class="num" id="num"></div>
+<div class="tmark" id="tmark"></div>
+<div class="hint">← → space · f full screen · o index</div>
+
+<div id="ov"><h3>Index - click to jump (o / esc to close)</h3><ol id="ovl"></ol></div>
+
+<script src="assets/slides.js"></script>
+
+</body>
+</html>
