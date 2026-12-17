@@ -12,532 +12,334 @@
 </head>
 <body>
 
-<!-- Este deck se amplio despues de la cohorte de agosto. La mecanica de context
-     (laminas 4, 6, 7, 10 y 11) se dio en vivo en esa sesion 2 y se mudo aqui,
-     que es donde toca; el deck del dia 3 se quedo con un recap corto. O sea que
-     los T+ de la hora 1 ya no cuadran con la grabacion de esa noche. -->
+<!-- Deck de la sesión 2 de la cohorte de diciembre (jue 17 dic): una clase de dos
+     horas con todo lo general sobre agents. El deck de octubre (Context) sigue en
+     el historial de git. -->
 
 <!-- 1 · pre -->
 <section class="slide on pop" data-t="pre">
-  <div class="eyebrow">// coding agents 101 · sesión 2 de 4</div>
-  <h1>Context.</h1>
-  <p class="sub wide">El agent no lee tu repo. Lee lo que cupo. Esta noche decides tú qué cabe.</p>
+  <div class="eyebrow">// coding agents 101 · sesión 2</div>
+  <h1>Cómo funcionan<br>los agents de verdad.</h1>
+  <p class="sub wide">Y cómo hacerlos tuyos. El agent loop, tools, verificación, context, memoria, AGENTS.md, skills, CLI vs MCP, subagents, permissions y cómo compartir tu setup.</p>
 </section>
 
-<!-- 2 · T+0 · el poll, corto -->
+<!-- 2 · T+0 · por qué importa -->
 <section class="slide" data-t="T+0">
-  <div class="eyebrow">// una letra en el chat</div>
-  <h2>¿Traes la lista<br>del martes?</h2>
-  <div class="poll">
-    <div class="opt"><span class="k">A</span><span>Hice el homework y tengo la lista de archivos.</span></div>
-    <div class="opt"><span class="k">B</span><span>Corrí el P1 pero no guardé la lista.</span></div>
-    <div class="opt"><span class="k">C</span><span>No pude, no me dio tiempo.</span></div>
-    <div class="opt"><span class="k">D</span><span>No estuve el martes.</span></div>
-  </div>
-  <p class="sub" style="max-width:52ch;">Si eres B o C, en cuatro minutos la sacamos. Si eres D, no te hace falta nada del martes para seguir hoy.</p>
+  <div class="eyebrow">// por qué importa hoy</div>
+  <h2>Funcionó en mi laptop.<br>Después lo probó <span class="hl">un compañero</span>.</h2>
+  <p class="sub wide">Siete proyectos, resultados reales, reportes de Excel con tabs y formatos exactos. Cuando se los pasó a un colega, nada salió igual.</p>
+  <p class="sub wide">El know-how vivía en un historial de chat. Hoy lo movemos al repo, donde el agent y tu equipo lo encuentran.</p>
 </section>
 
-<!-- 2b · T+1 · el objetivo de la noche, antes del recap -->
-<section class="slide dark" data-t="T+1">
-  <div class="eyebrow">// lo único que importa esta noche</div>
-  <h2>Que salgas con un<br><span class="hl">AGENTS.md</span> que viste<br>funcionar.</h2>
-  <p class="sub wide">Que cada persona salga con un AGENTS.md que ella misma vio funcionar en una sesión limpia. No que el archivo exista: que lo hayas visto obedecer.</p>
-</section>
-
-<!-- 2c · T+1 · para qué sirve el AGENTS.md, con una analogía, antes del recap -->
-<section class="slide" data-t="T+1">
-  <div class="eyebrow">// para qué sirve el AGENTS.md</div>
-  <h2>Es la nota que le dejas<br>pegada en la <span class="hl">nevera</span>.</h2>
-  <p class="sub wide">Cada sesión, el agent llega como alguien nuevo en tu casa: no te conoce, no sabe dónde va cada cosa. Antes de tocar nada, lee la nota.</p>
-  <p class="sub wide" style="margin-top:2.5vh;"><strong>Sin nota</strong> adivina. <strong>Con nota</strong> sabe dónde va cada cosa y qué no se toca, aunque tú no estés delante.</p>
-</section>
-
-<!-- 2d · T+1 · ejemplos reales de lo que va en la nota (del proyecto de practica) -->
-<section class="slide" data-t="T+1">
-  <div class="eyebrow">// qué le dejas en la nota · ejemplos de gastos-viaje</div>
-  <h2>Lo que el código<br>no te dice.</h2>
-  <div class="loop">
-    <div class="step"><span class="n">cómo correrlo</span><h3>El comando real</h3><p><code>node --test</code> para los tests. No hay <code>npm install</code>: cero dependencias.</p></div>
-    <div class="step"><span class="n">lo que miente</span><h3>El README está mal</h3><p>Dice <code>app.js</code>. La entrada es <code>index.js</code>.</p></div>
-    <div class="step"><span class="n">una trampa</span><h3>Lo que parece un bug</h3><p><code>validarGastos</code> muta el arreglo que recibe. No devuelve una copia.</p></div>
-  </div>
-  <p class="sub wide">Nada de esto se deduce leyendo un archivo suelto. Lo que sí se ve en el código, como el árbol de carpetas, no va.</p>
-</section>
-
-<!-- R1 · recap del martes · chatbot vs agent. Visual: una vuelta contra un loop con salida -->
+<!-- 3 · T+2 · agenda -->
 <section class="slide" data-t="T+2">
-  <div class="eyebrow">// recap del martes · 1 de 3</div>
-  <h2>Un chatbot contesta.<br>Un agent <span class="hl">completa un objetivo</span>.</h2>
-  <div class="fig">
-    <svg viewBox="0 0 900 320" role="img" aria-label="Izquierda: un chatbot, tú mandas un prompt y recibes una respuesta, una sola vuelta. Derecha: un agent repite gather, act y verify hasta cumplir el objetivo o llegar al máximo de intentos.">
-      <text class="t-mono t-h" x="30" y="36" font-size="15" fill="#6b7280">chatbot</text>
-      <rect x="30" y="90" width="120" height="90" rx="12" fill="#ffd400" stroke="#0b0b10" stroke-width="4"/>
-      <text class="t-h" x="90" y="142" text-anchor="middle" font-size="22" fill="#0b0b10">tú</text>
-      <rect x="290" y="90" width="130" height="90" rx="12" fill="#0b0b10"/>
-      <text class="t-h" x="355" y="142" text-anchor="middle" font-size="22" fill="#ffd400">LLM</text>
-      <path d="M150 118 H290" stroke="#0b0b10" stroke-width="4" marker-end="url(#r1a)"/>
-      <path d="M290 156 H150" stroke="#3531ff" stroke-width="4" marker-end="url(#r1b)"/>
-      <text class="t-mono" x="220" y="108" text-anchor="middle" font-size="13" fill="#6b7280">prompt</text>
-      <text class="t-mono" x="220" y="182" text-anchor="middle" font-size="13" fill="#3531ff">respuesta</text>
-      <text class="t-mono" x="225" y="285" text-anchor="middle" font-size="14" fill="#0b0b10">una vuelta. tú manejas cada paso.</text>
-
-      <line x1="445" y1="20" x2="445" y2="300" stroke="#0b0b10" stroke-width="2" stroke-dasharray="6 6"/>
-
-      <text class="t-mono t-h" x="475" y="36" font-size="15" fill="#6b7280">agent</text>
-      <rect x="475" y="90" width="115" height="90" rx="12" fill="#ffffff" stroke="#0b0b10" stroke-width="4"/>
-      <text class="t-h" x="532" y="130" text-anchor="middle" font-size="19" fill="#0b0b10">gather</text>
-      <text class="t-mono" x="532" y="156" text-anchor="middle" font-size="12" fill="#6b7280">lee, busca</text>
-      <rect x="615" y="90" width="115" height="90" rx="12" fill="#ffffff" stroke="#0b0b10" stroke-width="4"/>
-      <text class="t-h" x="672" y="130" text-anchor="middle" font-size="19" fill="#0b0b10">act</text>
-      <text class="t-mono" x="672" y="156" text-anchor="middle" font-size="12" fill="#6b7280">escribe, corre</text>
-      <rect x="755" y="90" width="115" height="90" rx="12" fill="#3531ff"/>
-      <text class="t-h" x="812" y="130" text-anchor="middle" font-size="19" fill="#ffffff">verify</text>
-      <text class="t-mono" x="812" y="156" text-anchor="middle" font-size="12" fill="#dcdbff">¿sirvió?</text>
-      <path d="M590 135 H615" stroke="#0b0b10" stroke-width="4" marker-end="url(#r1a)"/>
-      <path d="M730 135 H755" stroke="#0b0b10" stroke-width="4" marker-end="url(#r1a)"/>
-      <path d="M812 180 V225 H532 V180" fill="none" stroke="#0b0b10" stroke-width="4" marker-end="url(#r1a)"/>
-      <text class="t-mono t-h" x="672" y="216" text-anchor="middle" font-size="13" fill="#0b0b10">si no, repite</text>
-      <text class="t-mono" x="672" y="285" text-anchor="middle" font-size="13" fill="#0b0b10">sale al cumplir el objetivo o al tope de intentos.</text>
-
-      <defs>
-        <marker id="r1a" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto"><path d="M0 0 L9 4.5 L0 9 z" fill="#0b0b10"/></marker>
-        <marker id="r1b" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto"><path d="M0 0 L9 4.5 L0 9 z" fill="#3531ff"/></marker>
-      </defs>
-    </svg>
-    <div class="fig-cap">// el chatbot responde. el agent persigue un objetivo, y por eso necesita saber cuándo parar.</div>
-  </div>
-</section>
-
-<!-- R2 · recap del martes · AI agent vs AI coding agent. Misma cabeza, otras manos -->
-<section class="slide" data-t="T+2">
-  <div class="eyebrow">// recap del martes · 2 de 3</div>
-  <h2>Un coding agent es un agent<br>que trabaja en <span class="hl">tu repo</span>.</h2>
-  <div class="fig">
-    <svg viewBox="0 0 900 320" role="img" aria-label="Un mismo LLM con un loop alimenta dos tipos de agent. El AI agent general usa tools como calendario, correo y buscador. El AI coding agent usa tools que leen y editan archivos, corren comandos y tests, y el trabajo se ve en un diff.">
-      <rect x="20" y="95" width="220" height="130" rx="14" fill="#0b0b10"/>
-      <text class="t-h" x="130" y="148" text-anchor="middle" font-size="26" fill="#ffd400">LLM + loop</text>
-      <text class="t-mono" x="130" y="182" text-anchor="middle" font-size="13" fill="#ffffff">razona y decide</text>
-      <text class="t-mono" x="130" y="204" text-anchor="middle" font-size="13" fill="#8a8a99">el mismo en los dos</text>
-
-      <path d="M240 140 C290 140 285 80 330 80" fill="none" stroke="#0b0b10" stroke-width="4" marker-end="url(#r2a)"/>
-      <path d="M240 180 C290 180 285 240 330 240" fill="none" stroke="#0b0b10" stroke-width="4" marker-end="url(#r2a)"/>
-
-      <rect x="340" y="20" width="540" height="120" rx="14" fill="#ffffff" stroke="#0b0b10" stroke-width="4"/>
-      <text class="t-h" x="362" y="56" font-size="20" fill="#0b0b10">AI agent</text>
-      <text class="t-mono" x="470" y="56" font-size="13" fill="#6b7280">tools para el mundo</text>
-      <text x="362" y="88" font-size="16" fill="#0b0b10">calendario · correo · buscador · APIs</text>
-      <text class="t-mono" x="362" y="118" font-size="13" fill="#6b7280">ej: reservar un salón, atender soporte</text>
-
-      <rect x="340" y="180" width="540" height="120" rx="14" fill="#3531ff"/>
-      <text class="t-h" x="362" y="216" font-size="20" fill="#ffffff">AI coding agent</text>
-      <text class="t-mono" x="552" y="216" font-size="13" fill="#dcdbff">tools para tu repo</text>
-      <text x="362" y="248" font-size="16" fill="#ffffff">leer y editar archivos · correr comandos · tests · git</text>
-      <text class="t-mono" x="362" y="278" font-size="13" fill="#ffd400">el resultado se ve en un diff</text>
-
-      <defs>
-        <marker id="r2a" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto"><path d="M0 0 L9 4.5 L0 9 z" fill="#0b0b10"/></marker>
-      </defs>
-    </svg>
-    <div class="fig-cap">// misma cabeza, otras manos. Claude Code, Codex, Antigravity y opencode son este.</div>
-  </div>
-</section>
-
-<!-- R3 · recap del martes · las cuatro capas. Lo que aprendes vive en la capa del agent -->
-<section class="slide" data-t="T+2">
-  <div class="eyebrow">// recap del martes · 3 de 3</div>
-  <h2>Cuatro capas<br>que se combinan.</h2>
-  <div class="fig">
-    <svg viewBox="0 0 900 320" role="img" aria-label="Cuatro capas apiladas: lab, que entrena el modelo; model, el cerebro; agent, el loop con las tools, donde vive lo que aprendes; e interface, por donde le hablas.">
-      <rect x="20" y="14" width="150" height="62" rx="10" fill="#ffffff" stroke="#0b0b10" stroke-width="3"/>
-      <text class="t-mono t-h" x="95" y="52" text-anchor="middle" font-size="17" fill="#0b0b10">lab</text>
-      <text x="196" y="40" font-size="19" fill="#0b0b10">Anthropic · OpenAI · Google</text>
-      <text class="t-mono" x="196" y="64" font-size="13" fill="#6b7280">quien entrena el modelo</text>
-
-      <rect x="20" y="90" width="150" height="62" rx="10" fill="#ffffff" stroke="#0b0b10" stroke-width="3"/>
-      <text class="t-mono t-h" x="95" y="128" text-anchor="middle" font-size="17" fill="#0b0b10">model</text>
-      <text x="196" y="116" font-size="19" fill="#0b0b10">Claude · GPT · Gemini</text>
-      <text class="t-mono" x="196" y="140" font-size="13" fill="#6b7280">el cerebro</text>
-
-      <rect x="10" y="164" width="880" height="76" rx="12" fill="#ffd400" stroke="#0b0b10" stroke-width="4"/>
-      <rect x="20" y="172" width="150" height="62" rx="10" fill="#0b0b10"/>
-      <text class="t-mono t-h" x="95" y="210" text-anchor="middle" font-size="17" fill="#ffd400">agent</text>
-      <text x="196" y="198" font-size="19" font-weight="700" fill="#0b0b10">Claude Code · Codex · Antigravity · opencode</text>
-      <text class="t-mono" x="196" y="224" font-size="13" fill="#0b0b10">el loop y las tools · aquí vive lo que aprendes</text>
-
-      <rect x="20" y="254" width="150" height="62" rx="10" fill="#ffffff" stroke="#0b0b10" stroke-width="3"/>
-      <text class="t-mono t-h" x="95" y="292" text-anchor="middle" font-size="17" fill="#0b0b10">interface</text>
-      <text x="196" y="280" font-size="19" fill="#0b0b10">terminal · app · IDE</text>
-      <text class="t-mono" x="196" y="304" font-size="13" fill="#6b7280">por dónde le hablas</text>
-    </svg>
-    <div class="fig-cap">// cambias de modelo o de interface y lo que aprendiste del agent sigue sirviendo.</div>
-  </div>
-</section>
-
-<!-- 3 · T+2 · recap del martes. Se agrego despues de la sesion: la sesion en
-     vivo empezaba en el poll y daba el loop por sabido. -->
-<section class="slide" data-t="T+2">
-  <div class="eyebrow">// el martes, en treinta segundos</div>
-  <h2>Un agent no predice.<br>Corre un <span class="hl">loop</span>.</h2>
-  <div class="loop">
-    <div class="step"><span class="n">01 · gather</span><h3>Junta contexto</h3><p>Lee archivos, busca, corre comandos para entender dónde está parado.</p></div>
-    <div class="step"><span class="n">02 · act</span><h3>Actúa</h3><p>Escribe, edita, ejecuta. Aquí te pide permiso.</p></div>
-    <div class="step"><span class="n">03 · verify</span><h3>Verifica</h3><p>Corre lo que escribió y revisa si sirvió. El paso que todos se saltan.</p></div>
-  </div>
-  <p class="sub wide">Autocomplete predice la línea que sigue; esto corre el loop hasta terminar. El martes vimos el loop: gather, act, verify. Cuando algo sale mal, casi siempre es el <strong>gather</strong> - y el gather es context.</p>
-  <p class="sub wide" style="margin-top:14px;"><strong>Una duda del martes:</strong> ¿cuesta más en español? Un poco, porque el español se parte en más tokens. No es traducción, y no vale cambiar de idioma solo por eso.</p>
-</section>
-
-<!-- 4 · T+4 · DIAGRAMA: anatomia de un agent · recap del martes -->
-<section class="slide" data-t="T+4">
-  <div class="eyebrow">// de qué está hecho · recap del martes</div>
-  <h2>Un agent son<br>cuatro piezas.</h2>
-  <div class="fig">
-    <svg style="max-height:34vh;" viewBox="0 0 900 320" role="img" aria-label="Anatomía de un coding agent: la interface envuelve al harness; dentro del harness están el LLM, que solo predice texto, y las tools, que son las que tocan el disco. El LLM nunca toca el repo directamente.">
-      <rect x="12" y="14" width="600" height="292" rx="16" fill="#f6f5ff" stroke="#0b0b10" stroke-width="3" stroke-dasharray="8 6"/>
-      <text class="t-mono t-h" x="30" y="42" font-size="15" fill="#3531ff">interface</text>
-      <text class="t-mono" x="128" y="42" font-size="14" fill="#6b7280">terminal · GUI · IDE - por dónde le hablas</text>
-
-      <rect x="34" y="62" width="556" height="222" rx="14" fill="#ffffff" stroke="#0b0b10" stroke-width="4"/>
-      <text class="t-mono t-h" x="52" y="90" font-size="15" fill="#0b0b10">harness</text>
-      <text class="t-mono" x="128" y="90" font-size="13" fill="#6b7280">corre el loop, pide permiso, guarda la sesión</text>
-
-      <rect x="60" y="112" width="238" height="146" rx="12" fill="#0b0b10"/>
-      <text class="t-h" x="179" y="150" text-anchor="middle" font-size="21" fill="#ffd400">LLM</text>
-      <text x="179" y="180" text-anchor="middle" font-size="15" fill="#ffffff">solo predice texto</text>
-      <text x="179" y="206" text-anchor="middle" font-size="15" fill="#8a8a99">no abre archivos</text>
-      <text x="179" y="230" text-anchor="middle" font-size="15" fill="#8a8a99">no corre comandos</text>
-
-      <rect x="326" y="112" width="238" height="146" rx="12" fill="#3531ff"/>
-      <text class="t-h" x="445" y="150" text-anchor="middle" font-size="21" fill="#ffffff">tools</text>
-      <text x="445" y="180" text-anchor="middle" font-size="15" fill="#dcdbff">Read · Edit · Bash</text>
-      <text x="445" y="206" text-anchor="middle" font-size="15" fill="#dcdbff">Search · Git</text>
-      <text x="445" y="230" text-anchor="middle" font-size="15" fill="#ffd400">estas sí tocan disco</text>
-
-      <path d="M298 185 H326" stroke="#ffffff" stroke-width="3" marker-end="url(#ax1)"/>
-
-      <path d="M612 160 H688" stroke="#0b0b10" stroke-width="4" marker-end="url(#ax2)"/>
-      <rect x="700" y="112" width="188" height="146" rx="12" fill="#ffd400" stroke="#0b0b10" stroke-width="4"/>
-      <text class="t-h" x="794" y="176" text-anchor="middle" font-size="22" fill="#0b0b10">tu repo</text>
-      <text class="t-mono" x="794" y="206" text-anchor="middle" font-size="14" fill="#0b0b10">tus archivos</text>
-
-      <text class="t-mono t-h" x="622" y="142" text-anchor="start" font-size="13" fill="#6b7280">vía tools</text>
-
-      <defs>
-        <marker id="ax1" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto"><path d="M0 0 L9 4.5 L0 9 z" fill="#ffffff"/></marker>
-        <marker id="ax2" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto"><path d="M0 0 L9 4.5 L0 9 z" fill="#0b0b10"/></marker>
-      </defs>
-    </svg>
-    <div class="fig-cap">// el LLM nunca toca tu repo. lo pide, y el harness lo hace.</div>
-  </div>
-  <ol style="list-style:none;display:grid;grid-template-columns:repeat(4,1fr);gap:1.4vw;margin:2vh 0 0;padding:0;font-size:clamp(11px,1.25vw,20px);line-height:1.35;">
-    <li><strong>1 · interface</strong><br>por dónde le hablas</li>
-    <li><strong>2 · harness</strong><br>corre el loop y pide permiso</li>
-    <li><strong>3 · LLM</strong><br>piensa: solo predice texto</li>
-    <li><strong>4 · tools</strong><br>las manos: leen, editan, corren</li>
-  </ol>
-</section>
-
-<!-- 5 · T+7 -->
-<section class="slide" data-t="T+7">
-  <div class="eyebrow">// la idea de la noche</div>
-  <h2>Context son<br><span class="hl">tres fuentes</span>.</h2>
-  <div class="loop">
-    <div class="step"><span class="n">01 · tú</span><h3>Lo que escribes</h3><p>El prompt, y los archivos que le pasas a la fuerza. Lo único que controlas del todo.</p></div>
-    <div class="step"><span class="n">02 · él</span><h3>Lo que decide leer</h3><p>Busca, abre unos archivos, decide que ya entendió. Aquí es donde se pierde.</p></div>
-    <div class="step"><span class="n">03 · el repo</span><h3>Lo que le dejaste escrito</h3><p>El AGENTS.md. La única que sigue trabajando cuando tú no estás delante.</p></div>
-  </div>
-</section>
-
-<!-- 6 · T+10 · DIAGRAMA: que hay dentro del context window -->
-<section class="slide" data-t="T+10">
-  <div class="eyebrow">// lo que de verdad se manda, cada turno</div>
-  <h2>Dentro del<br>context window.</h2>
-  <div class="fig">
-    <svg viewBox="0 0 900 300" role="img" aria-label="La ventana de context como una barra apilada: system prompt, definiciones de las tools, AGENTS.md, historia de la conversación que es la que crece, tu mensaje, y el espacio libre que se va acabando.">
-      <rect x="14" y="52" width="872" height="120" rx="10" fill="#ffffff" stroke="#0b0b10" stroke-width="4"/>
-
-      <rect x="18" y="56" width="104" height="112" fill="#0b0b10"/>
-      <text class="t-mono" x="70" y="118" text-anchor="middle" font-size="12" fill="#ffd400">system</text>
-      <text class="t-mono" x="70" y="136" text-anchor="middle" font-size="12" fill="#ffd400">prompt</text>
-
-      <rect x="122" y="56" width="132" height="112" fill="#3531ff"/>
-      <text class="t-mono t-h" x="188" y="112" text-anchor="middle" font-size="13" fill="#ffffff">las TOOLS</text>
-      <text class="t-mono" x="188" y="132" text-anchor="middle" font-size="12" fill="#dcdbff">van aquí, como</text>
-      <text class="t-mono" x="188" y="149" text-anchor="middle" font-size="12" fill="#dcdbff">texto</text>
-
-      <rect x="254" y="56" width="104" height="112" fill="#ffd400"/>
-      <text class="t-mono t-h" x="306" y="118" text-anchor="middle" font-size="12" fill="#0b0b10">AGENTS.md</text>
-      <text class="t-mono" x="306" y="136" text-anchor="middle" font-size="11" fill="#0b0b10">lo del martes</text>
-
-      <rect x="358" y="56" width="330" height="112" fill="#c9c8ff"/>
-      <text class="t-mono t-h" x="523" y="104" text-anchor="middle" font-size="14" fill="#0b0b10">la conversación</text>
-      <text class="t-mono" x="523" y="126" text-anchor="middle" font-size="12" fill="#41444d">cada archivo leído, cada comando,</text>
-      <text class="t-mono" x="523" y="144" text-anchor="middle" font-size="12" fill="#41444d">cada salida, cada error</text>
-
-      <rect x="688" y="56" width="74" height="112" fill="#6b7280"/>
-      <text class="t-mono" x="725" y="118" text-anchor="middle" font-size="11" fill="#ffffff">tu</text>
-      <text class="t-mono" x="725" y="134" text-anchor="middle" font-size="11" fill="#ffffff">mensaje</text>
-
-      <rect x="762" y="56" width="120" height="112" fill="#f4f4f6"/>
-      <text class="t-mono" x="822" y="118" text-anchor="middle" font-size="12" fill="#6b7280">libre</text>
-
-      <path d="M358 190 H688" stroke="#0b0b10" stroke-width="3" marker-end="url(#az)" marker-start="url(#azs)"/>
-      <text class="t-mono t-h" x="523" y="214" text-anchor="middle" font-size="15" fill="#0b0b10">esto es lo único que crece</text>
-      <path d="M822 190 V212" stroke="#b45309" stroke-width="3" marker-end="url(#azw)"/>
-      <text class="t-mono t-h" x="822" y="234" text-anchor="middle" font-size="14" fill="#b45309">y esto se acaba</text>
-
-      <text class="t-mono" x="14" y="34" font-size="14" fill="#6b7280">el ancho total lo fija el model, no tú.</text>
-      <text class="t-mono" x="14" y="274" font-size="13" fill="#6b7280">// esquemático: las proporciones cambian con cada model y cada herramienta</text>
-
-      <defs>
-        <marker id="az" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto"><path d="M0 0 L9 4.5 L0 9 z" fill="#0b0b10"/></marker>
-        <marker id="azs" markerWidth="9" markerHeight="9" refX="1" refY="4.5" orient="auto-start-reverse"><path d="M0 0 L9 4.5 L0 9 z" fill="#0b0b10"/></marker>
-        <marker id="azw" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto"><path d="M0 0 L9 4.5 L0 9 z" fill="#b45309"/></marker>
-      </defs>
-    </svg>
-  </div>
-</section>
-
-<!-- 7 · T+13 · las tools ocupan sitio -->
-<section class="slide dark" data-t="T+13">
-  <div class="eyebrow">// dónde viven las tools</div>
-  <h2>Las tools son<br><span class="hl">texto</span> en el context.</h2>
-  <p class="sub wide">El model no "tiene" tools. Le llega una lista escrita - nombre, para qué sirve, qué parámetros lleva - y él contesta con un mensaje que dice <em>quiero usar esta, con estos argumentos</em>.</p>
-  <ol class="big" style="margin-top:1.4vh;">
-    <li>Esa lista va <strong>en cada llamada</strong>, gastando espacio siempre.</li>
-    <li>Más tools conectadas = menos sitio para tu código.</li>
-    <li>El <strong>resultado</strong> de cada tool también se queda: leer un archivo de 800 líneas lo mete entero en la conversación, y ahí se queda.</li>
-  </ol>
-  <p class="sub wide">Por eso una sesión larga se pone lenta y tonta: no es que se canse, es que ya casi no le cabe nada nuevo.</p>
-</section>
-
-<!-- 8 · T+16 · el dia 1 prometio context window y tokens para hoy. El diagrama
-     de la 6 dice como es por dentro; esta dice como se siente cuando se acaba,
-     que es lo que la gente ya vivio. -->
-<section class="slide dark" data-t="T+16">
-  <div class="eyebrow">// y cuando se llena, no te avisa</div>
-  <h2>El context<br>tiene <span class="hl">fondo</span>.</h2>
-  <p class="sub wide">Cada archivo que lee ocupa espacio. Cuando se acaba, lo viejo se cae - y el agent sigue contestando igual de seguro, sin decirte que se le olvidó.</p>
-  <ol class="big" style="margin-top:2vh;">
-    <li>Se le olvidó algo que le dijiste hace rato.</li>
-    <li>Se repite, o se contradice.</li>
-    <li>Vuelve a leer archivos que ya había leído.</li>
-  </ol>
-  <p class="sub wide">Eso es la pared. La cura no es un prompt mejor.</p>
-</section>
-
-<!-- 9 · T+19 -->
-<section class="slide" data-t="T+19">
-  <div class="eyebrow">// la unidad de trabajo</div>
-  <h2>Una <span class="hl">session</span> es<br>todo lo que recuerda.</h2>
-  <div class="loop">
-    <div class="step"><span class="n">abrir</span><h3>Empieza en cero</h3><p>No sabe nada de la conversación anterior: las sesiones no se heredan. Solo ve lo que le des y lo que lea.</p></div>
-    <div class="step"><span class="n">durante</span><h3>Todo se queda</h3><p>Lo que leyó, lo que escribiste, y también los errores y los caminos falsos.</p></div>
-    <div class="step"><span class="n">cerrar</span><h3>Se borra</h3><p>Suena a pérdida. Es tu mejor herramienta: los errores se borran también.</p></div>
-  </div>
-  <p class="sub wide">Por eso el P3 va en sesión limpia. Es la única forma de probar el <em>archivo</em> y no la conversación.</p>
-</section>
-
-<!-- 10 · T+22 · DIAGRAMA: context vs session vs window -->
-<section class="slide" data-t="T+22">
-  <div class="eyebrow">// tres palabras que no son sinónimos</div>
-  <h2>Session, window,<br>context.</h2>
-  <div class="fig">
-    <svg viewBox="0 0 900 300" role="img" aria-label="La session es toda la conversación guardada en disco y puede ser más larga que la ventana. La ventana solo abarca lo último. Cuando no cabe, el harness resume lo viejo y ese resumen ocupa el lugar de los turnos originales.">
-      <text class="t-mono t-h" x="14" y="34" font-size="15" fill="#3531ff">session</text>
-      <text class="t-mono" x="106" y="34" font-size="14" fill="#6b7280">todo lo que ha pasado, guardado en disco por el harness</text>
-
-      <rect x="14" y="48" width="140" height="58" rx="8" fill="#e7e8ec" stroke="#0b0b10" stroke-width="2"/>
-      <text class="t-mono" x="84" y="83" text-anchor="middle" font-size="13" fill="#6b7280">turnos 1-20</text>
-      <rect x="158" y="48" width="140" height="58" rx="8" fill="#e7e8ec" stroke="#0b0b10" stroke-width="2"/>
-      <text class="t-mono" x="228" y="83" text-anchor="middle" font-size="13" fill="#6b7280">21-40</text>
-      <rect x="302" y="48" width="580" height="58" rx="8" fill="#c9c8ff" stroke="#0b0b10" stroke-width="2"/>
-      <text class="t-mono" x="592" y="83" text-anchor="middle" font-size="13" fill="#0b0b10">41-70 · lo reciente</text>
-
-      <path d="M302 118 V138 H882 V118" fill="none" stroke="#3531ff" stroke-width="4"/>
-      <text class="t-mono t-h" x="592" y="160" text-anchor="middle" font-size="15" fill="#3531ff">context window: solo hasta aquí llega</text>
-
-      <text class="t-mono t-h" x="14" y="206" font-size="15" fill="#0b0b10">cuando ya no cabe:</text>
-      <rect x="14" y="220" width="284" height="56" rx="8" fill="#ffd400" stroke="#0b0b10" stroke-width="3"/>
-      <text class="t-mono t-h" x="156" y="244" text-anchor="middle" font-size="14" fill="#0b0b10">un resumen de 1-40</text>
-      <text class="t-mono" x="156" y="264" text-anchor="middle" font-size="12" fill="#0b0b10">o directo a la basura</text>
-      <path d="M302 248 H340" stroke="#0b0b10" stroke-width="3" marker-end="url(#aw)"/>
-      <rect x="348" y="220" width="534" height="56" rx="8" fill="#c9c8ff" stroke="#0b0b10" stroke-width="2"/>
-      <text class="t-mono t-h" x="615" y="252" text-anchor="middle" font-size="14" fill="#0b0b10">context = esto es lo que ve ahora mismo</text>
-
-      <defs>
-        <marker id="aw" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto"><path d="M0 0 L9 4.5 L0 9 z" fill="#0b0b10"/></marker>
-      </defs>
-    </svg>
-    <div class="fig-cap">// la session la guarda el harness · la window la fija el model · el context es lo que quedó dentro</div>
-  </div>
-</section>
-
-<!-- 11 · T+25 · consecuencias practicas -->
-<section class="slide pop" data-t="T+25">
-  <div class="eyebrow">// y por eso, en la práctica</div>
-  <h2>Tres cosas que<br>ahora tienen sentido.</h2>
-  <ol class="big">
-    <li><strong>La sesión limpia funciona</strong> porque bota el ruido, no porque el agent "descanse".</li>
-    <li><strong>El resumen te miente un poco.</strong> Lo que se resumió se comprimió, y lo comprimido pierde detalle sin avisar.</li>
-    <li><strong>Lo que pusiste temprano pesa menos</strong> con el tiempo. Si algo importa, vuélveselo a decir - o ponlo en el AGENTS.md, que entra completo cada vez.</li>
-  </ol>
-</section>
-
-<!-- 12 · T+28 -->
-<section class="slide" data-t="T+28">
-  <div class="eyebrow">// vocabulario · las de hoy</div>
-  <h2>Seis palabras<br>que ya sentiste.</h2>
+  <div class="eyebrow">// hoy · dos horas · cada concepto con demo en vivo</div>
+  <h2>Ocho conceptos,<br>una demo cada uno.</h2>
   <div class="terms">
-    <div class="term"><span class="t">context</span><span class="d">lo que puede ver ahora mismo</span></div>
-    <div class="term"><span class="t">context window</span><span class="d">cuánto le cabe; al llenarse, se cae lo viejo</span></div>
-    <div class="term"><span class="t">tokens</span><span class="d">la unidad en que se mide; pedazos de palabra</span></div>
-    <div class="term"><span class="t">session</span><span class="d">la conversación completa, y su memoria</span></div>
-    <div class="term"><span class="t">sesión limpia</span><span class="d">una nueva, para probar de verdad</span></div>
-    <div class="term"><span class="t">AGENTS.md</span><span class="d">el context que no depende de que estés tú</span></div>
+    <div class="term"><span class="t">agent loop y tools</span><span class="d">el agent arregla solo un test que falla</span></div>
+    <div class="term"><span class="t">verificación</span><span class="d">la misma tarea, con y sin verificación</span></div>
+    <div class="term"><span class="t">context</span><span class="d">qué llena el context window y cómo limpiarlo</span></div>
+    <div class="term"><span class="t">AGENTS.md y memoria</span><span class="d">un archivo que cambia cada sesión nueva</span></div>
+    <div class="term"><span class="t">skills</span><span class="d">un reporte repetible, guardado en el repo</span></div>
+    <div class="term"><span class="t">CLI vs MCP, subagents</span><span class="d">dos formas de darle tools; delegar trabajo</span></div>
+    <div class="term"><span class="t">permissions y compartir</span><span class="d">qué corre solo y qué recibe tu equipo</span></div>
+    <div class="term"><span class="t">tu turno</span><span class="d">tu propio proyecto, listo para agents</span></div>
   </div>
 </section>
 
-<!-- 13 · T+31 -->
-<section class="slide dark" data-t="T+31">
-  <div class="eyebrow">// por qué no leyó lo que creías</div>
-  <h2>La búsqueda falla<br>de cuatro maneras.</h2>
-  <ol class="big">
-    <li><strong>Nombre equivocado.</strong> Tú piensas "autenticación"; el archivo es <code>guard.js</code>.</li>
-    <li><strong>Duplicado muerto.</strong> Abrió la implementación vieja, que tiene el nombre más obvio.</li>
-    <li><strong>Convención no escrita.</strong> Ve el código; no ve que aquí eso no se hace así.</li>
-    <li><strong>Se conformó.</strong> Tres archivos le alcanzaron para sonar bien, y paró.</li>
-  </ol>
-  <p class="sub wide">Ninguna se ve en la respuesta. Salen todas igual de seguras.</p>
-</section>
-
-<!-- 14 · T+35 · nota para decir en voz alta: alguien comento en el chat de la
-     sesion 1 que las reglas escritas como negacion ("no hagas X") no son la mejor
-     forma de guiar a un model; mejor escribirlas como lo que SI hacer ("usa X").
-     Presentalo como algo para probar, no como hecho: reescribe una regla en
-     positivo y compara los dos resultados en la sesion limpia del P3. -->
-<section class="slide pop" data-t="T+35">
-  <div class="eyebrow">// lo que te llevas hoy</div>
-  <h2>AGENTS.md se gana<br>cada línea.</h2>
-  <div class="rules">
-    <div class="rl"><h3>1 · Solo lo que no puede deducir</h3><p>Que usas React lo ve en el <code>package.json</code>. Que los componentes van en <code>src/features/</code> no lo ve en ningún lado.</p></div>
-    <div class="rl"><h3>2 · Cada línea cambia algo</h3><p>Bórrala mentalmente. Si haría lo mismo sin ella, sobra.</p></div>
-    <div class="rl"><h3>3 · Empieza corto</h3><p>Quince líneas hoy. Una regla más cada vez que te dé rabia.</p></div>
-  </div>
-</section>
-
-<!-- 15 · T+37 · la regla que la gente se salta, y el P3 en pantalla para no ir a buscarlo -->
-<section class="slide blue" data-t="T+37">
-  <div class="eyebrow">// la regla de esta noche</div>
-  <h2 style="font-size:clamp(28px,4.4vw,72px);">El P3 va en una sesión nueva.</h2>
-  <p class="sub wide" style="margin-top:1.5vh;">Si lo pruebas donde lo escribiste, el agent ya lo tiene en context y obedece aunque el archivo esté vacío. <strong>No probaste nada.</strong> Cierra la sesión, abre una limpia y pega esto:</p>
-  <div class="tpl" style="white-space:pre-wrap;overflow:visible;font-size:clamp(11px,1.3vw,22px);line-height:1.5;margin-top:1.5vh;">Sin leer nada más que lo que necesites: agrega un archivo nuevo del
-tipo que más se crea en este proyecto (un componente, un endpoint, un
-test - lo que aplique aquí), con el nombre que tú creas correcto y en
-el lugar que tú creas correcto.
-
-<span class="y">Antes de escribirlo, dime dónde lo vas a poner, cómo lo vas a nombrar,
-y de dónde sacaste esas dos decisiones.</span></div>
-</section>
-
-<!-- 16 · T+38 -->
-<section class="slide" data-t="T+38">
-  <div class="eyebrow">// los prompts están aquí · no los escribas a mano</div>
-  <h2>La página<br>de hoy.</h2>
-  <div class="url">eonoe.github.io/<wbr>coding-agents-101/dia-2</div>
-  <p class="sub wide">Los tres prompts con botón de copiar, y la plantilla de AGENTS.md para bajar.</p>
-</section>
-
-<!-- 17 · T+40 -->
-<section class="slide blue" data-t="T+40">
-  <div class="eyebrow">// cinco minutos</div>
-  <h2>Break.<br>Volvemos 6:45.</h2>
-  <p class="sub wide">Párate de la silla. La hora que viene la trabajas tú.</p>
-</section>
-
-<!-- 18 · T+45 -->
-<section class="slide" data-t="T+45">
-  <div class="eyebrow">// hora 2 · copia y pega</div>
-  <h2>Auditar, escribir,<br>probar.</h2>
+<!-- 4 · T+4 · el loop -->
+<section class="slide dark" data-t="T+4">
+  <div class="eyebrow">// 1 · fundamentos</div>
+  <h2>Un agent es un modelo,<br>tools y un <span class="hl">loop</span>.</h2>
   <div class="loop">
-    <div class="step"><span class="n">p1 · auditar</span><h3>Qué NO leíste</h3><p>El martes le pediste qué leyó. Hoy, qué <em>no</em> leyó, y qué convenciones no puede deducir.</p></div>
-    <div class="step"><span class="n">p2 · escribir</span><h3>Máximo 20 líneas</h3><p>Sin el límite salen 150 líneas de obviedades que nadie va a mantener.</p></div>
-    <div class="step"><span class="n">p3 · probar</span><h3>En sesión limpia</h3><p>Una tarea chiquita. ¿Escoge bien, y dice de dónde lo sacó?</p></div>
+    <div class="step"><span class="n">1 · Gather</span><h3>Entiende la tarea</h3><p>Lee archivos, busca y corre comandos.</p></div>
+    <div class="step"><span class="n">2 · Act</span><h3>Hace el cambio</h3><p>Edita código o corre un comando.</p></div>
+    <div class="step"><span class="n">3 · Verify</span><h3>Revisa</h3><p>Corre los tests, lee el output, mira el resultado.</p></div>
+    <div class="step"><span class="n">4 · Repeat (o para)</span><h3>Sigue o para</h3><p>Hasta que los checks pasan o hasta que te necesita.</p></div>
+  </div>
+  <p class="sub wide">Un chatbot responde una vez. Un agent sigue actuando sobre el resultado de su última acción. Tu trabajo: el objetivo, los límites y cómo se verifica.</p>
+</section>
+
+<!-- 5 · T+7 · tools -->
+<section class="slide dark" data-t="T+7">
+  <div class="eyebrow">// 1 · fundamentos</div>
+  <h2>El modelo nunca toca<br>tu máquina. <span class="hl">Pide</span>.</h2>
+  <ol class="big">
+    <li>El harness le dice al modelo qué tools existen: leer, editar, bash (terminal), buscar.</li>
+    <li>El modelo responde con un tool call: correr <code>node --test</code>.</li>
+    <li>El harness revisa los permissions, lo corre y le devuelve el output.</li>
+    <li>El modelo lee el output y decide el siguiente paso.</li>
+  </ol>
+  <p class="sub wide">Todo lo que el agent puede hacer es una tool que puedes ver, permitir o bloquear. Cada resultado que ve entra en su context.</p>
+</section>
+
+<!-- 6 · T+10 · demo -->
+<section class="slide pop" data-t="T+10">
+  <div class="eyebrow">// demo en vivo</div>
+  <h2>Así funciona el loop.</h2>
+  <p class="sub wide">Un test que falla, una frase de instrucciones y cero ayuda de nuestra parte.</p>
+  <div class="tpl">Corre los tests. Uno falla. Arréglalo sin cambiar el test y vuelve a correr los tests.</div>
+</section>
+
+<!-- 7 · T+16 · verificación -->
+<section class="slide" data-t="T+16">
+  <div class="eyebrow">// 2 · verificación</div>
+  <h2>Un agent sin un paso de verificación<br>está <span class="hl">adivinando</span>.</h2>
+  <div class="loop">
+    <div class="step"><span class="n">tests</span><h3>La más fuerte</h3><p>Pide el test primero, míralo fallar, después arregla.</p></div>
+    <div class="step"><span class="n">linters y types</span><h3>Baratos</h3><p>Rápidos, y atrapan toda una clase de errores en cada edit.</p></div>
+    <div class="step"><span class="n">correr la app</span><h3>Míralo</h3><p>Levántala, llama al endpoint, abre la página, toma un screenshot.</p></div>
+    <div class="step"><span class="n">tú</span><h3>Lee el diff</h3><p>Done significa que pasó la verificación, no que el agent dijo que terminó.</p></div>
+  </div>
+  <p class="sub wide">Pon la verificación en tu prompt y en el AGENTS.md: <em>“Corre node --test antes de decir que terminaste.”</em> Los hooks pueden correrla solos después de cada edit.</p>
+</section>
+
+<!-- 8 · T+26 · context -->
+<section class="slide dark" data-t="T+26">
+  <div class="eyebrow">// 3 · context</div>
+  <h2>El context window es<br>todo lo que el agent <span class="hl">sabe</span>.</h2>
+  <ol class="big">
+    <li>Las instrucciones del tool y su lista de tools.</li>
+    <li>Tu AGENTS.md y las definiciones de tools MCP.</li>
+    <li>Cada archivo que leyó y cada output de comando.</li>
+    <li>Toda la conversación hasta ahora.</li>
+  </ol>
+  <p class="sub wide">Todo cuesta tokens. Mientras el window se llena, los detalles viejos se resumen o se pierden, y la calidad baja mucho antes de que esté lleno.</p>
+</section>
+
+<!-- 9 · T+32 · hábitos -->
+<section class="slide" data-t="T+32">
+  <div class="eyebrow">// 3 · context</div>
+  <h2>Mantén el context limpio.</h2>
+  <div class="rules g2">
+    <div class="rl"><h3>Una tarea por sesión</h3><p>Arranca una nueva para la siguiente.</p></div>
+    <div class="rl"><h3>Limpia y compacta</h3><p><code>/clear</code> entre tareas, <code>/compact</code> en una larga.</p></div>
+    <div class="rl"><h3>Apunta a archivos</h3><p><code>@ruta</code> en vez de pegarlos.</p></div>
+    <div class="rl"><h3>Planea primero</h3><p>Lo grande se planea, y el plan se ejecuta en una sesión limpia.</p></div>
+  </div>
+  <p class="sub wide">Elige el modelo según la tarea: rápido para cambios pequeños, el más fuerte para diseño y debugging.</p>
+</section>
+
+<!-- 10 · T+38 · AGENTS.md -->
+<section class="slide" data-t="T+38">
+  <div class="eyebrow">// 4 · AGENTS.md</div>
+  <h2>Un README<br>para <span class="hl">agents</span>.</h2>
+  <div class="loop">
+    <div class="step"><span class="n">qué va</span><h3>Lo que el código no dice</h3><p>Cómo hacer build, correr los tests y levantarlo. Convenciones. Lo que nunca se toca. Qué significa “done” aquí.</p></div>
+    <div class="step"><span class="n">qué no va</span><h3>Lo que sobra</h3><p>Secrets y keys. Documentación larga (pon el link). Lo que el código ya dice.</p></div>
+  </div>
+  <p class="sub wide">Cada línea se lee en cada tarea, así que mantenlo corto. Si tu agent usa otro nombre, haz que ese archivo apunte a él (Claude Code: un <code>CLAUDE.md</code> que diga <code>@AGENTS.md</code>).</p>
+</section>
+
+<!-- 11 · T+42 · ejemplo -->
+<section class="slide" data-t="T+42">
+  <div class="eyebrow">// 4 · AGENTS.md · ejemplo</div>
+  <h2>Corto, específico,<br>verificable.</h2>
+  <div class="tpl" style="white-space:pre-wrap;line-height:1.5;"><span class="y"># AGENTS.md</span>
+Divisor de gastos de viaje. Node 20, sin dependencias.
+
+<span class="y">## Comandos</span>
+- Correr: node index.js trip.json
+- Tests: node --test
+
+<span class="y">## Reglas</span>
+- El dinero va en centavos enteros. Nunca floats.
+- Cada cambio lleva un test.
+- No edites los tests para que pasen.
+
+<span class="y">## Done significa</span>
+node --test pasa y el ejemplo del README sigue corriendo.</div>
+</section>
+
+<!-- 12 · T+48 · memoria -->
+<section class="slide" data-t="T+48">
+  <div class="eyebrow">// 4 · memoria</div>
+  <h2>Si lo explicas dos veces, ponlo<br>en <span class="hl">AGENTS.md</span> o en una skill.</h2>
+  <div class="terms">
+    <div class="term"><span class="t">sesión</span><span class="d">vive en el chat; solo esta sesión, hasta /clear</span></div>
+    <div class="term"><span class="t">proyecto</span><span class="d">AGENTS.md, skills, docs en el repo; todos los que lo clonan</span></div>
+    <div class="term"><span class="t">personal</span><span class="d">un archivo en tu carpeta home; solo tú, en cada proyecto</span></div>
+    <div class="term"><span class="t">la regla</span><span class="d">el agent no se acuerda de ayer. El repo sí.</span></div>
   </div>
 </section>
 
-<!-- 18b · T+47 · el paso a paso, 1 de 2 -->
-<section class="slide" data-t="T+47">
-  <div class="eyebrow">// paso a paso · 1 de 2</div>
-  <h2>Del repo al<br>primer borrador.</h2>
-  <ol class="big" start="0" style="font-size:clamp(14px,1.9vw,28px);">
-    <li><strong>Baja el repo</strong> (si no tienes uno tuyo): <code>git clone https://github.com/eonoe/coding-agents-101</code>, y abre el agent dentro de <code>example/</code>.</li>
-    <li><strong>Prepara.</strong> Branch nuevo: <code>git checkout -b agents-md</code>.</li>
-    <li><strong>Audita (P1).</strong> Ves archivos con línea citada y lo que <em>no</em> abrió.</li>
-    <li><strong>Escoge.</strong> 5 a 10 cosas que de verdad te dan rabia cuando salen mal.</li>
-    <li><strong>Escribe (P2).</strong> Máximo 20 líneas. Si salen 150: <em>bórrale 130</em>.</li>
-  </ol>
+<!-- 13 · T+54 · company brain -->
+<section class="slide" data-t="T+54">
+  <div class="eyebrow">// 4 · memoria, a escala</div>
+  <h2>Del second brain<br>al <span class="hl">company brain</span>.</h2>
+  <div class="loop">
+    <div class="step"><span class="n">personal</span><h3>Tus notas</h3><p>Se quedan en tu máquina. Solo alimentan a tu agent.</p></div>
+    <div class="step"><span class="n">proyecto</span><h3>El repo</h3><p>AGENTS.md, skills, docs/decisions. El equipo lo recibe con git.</p></div>
+    <div class="step"><span class="n">empresa</span><h3>Todo lo demás</h3><p>Wiki, Notion, Drive, tickets, Slack. El agent lo busca vía MCP o un search index y lee solo lo relevante.</p></div>
+  </div>
+  <p class="sub wide"><strong>Dónde falla:</strong> docs viejos o contradictorios (el agent le cree a los dos), acceso, secretos y datos personales, y que nadie se encargue de curarlo. Pídele que cite el documento que usó.</p>
 </section>
 
-<!-- 18c · T+60 · el paso a paso, 2 de 2 -->
+<!-- 14 · T+60 · skills -->
 <section class="slide" data-t="T+60">
-  <div class="eyebrow">// paso a paso · 2 de 2</div>
-  <h2>Del borrador al<br>que funciona.</h2>
-  <ol class="big" start="5" style="font-size:clamp(14px,1.9vw,28px);">
-    <li><strong>Poda.</strong> Bórrala si el agent haría lo mismo sin ella. Reescríbela en positivo: <em>usa X</em>.</li>
-    <li><strong>Prueba (P3), en sesión nueva.</strong> Cierra la sesión. Sí, en serio.</li>
-    <li><strong>Reporta.</strong> Una línea en el chat: ¿citó, o la adivinó?</li>
-  </ol>
-  <p class="sub wide">El paso a paso completo, con qué debes ver en cada uno, está en la página de hoy.</p>
+  <div class="eyebrow">// 5 · skills</div>
+  <h2>Una skill es una tarea que<br>el agent aprende <span class="hl">una vez</span>.</h2>
+  <div class="loop">
+    <div class="step"><span class="n">una carpeta</span><h3>SKILL.md</h3><p>Un nombre, una description y los pasos. Scripts y plantillas van al lado.</p></div>
+    <div class="step"><span class="n">se carga sola</span><h3>Cuando hace falta</h3><p>El agent solo ve la description hasta que una tarea la necesita, así que casi no ocupa context.</p></div>
+    <div class="step"><span class="n">con git</span><h3>Se comparte</h3><p>Tu compañero obtiene el mismo reporte, mismos tabs, mismo formato, siempre.</p></div>
+  </div>
+  <p class="sub wide">AGENTS.md es cómo trabajamos aquí, siempre activo. Una skill es cómo hacer un trabajo, cargada cuando hace falta.</p>
 </section>
 
-<!-- 19 · T+80 · los tres son buenos resultados, y hay que decirlo antes -->
+<!-- 15 · T+62 · estructura de una skill -->
+<section class="slide dark" data-t="T+62">
+  <div class="eyebrow">// 5 · skills · estructura</div>
+  <h2>Una skill no es una lista.<br>Es un <span class="hl">árbol</span>.</h2>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:2.4vw;align-items:start;">
+    <div class="tpl" style="white-space:pre;line-height:1.6;"><span class="y">.claude/skills/release/</span>
+  SKILL.md        ← name + description
+  changelog.md    ← sub-skill
+  version.md      ← sub-skill
+  deploy-check.md ← sub-skill
+  scripts/
+    smoke-test.sh
+  references/
+    semver.md</div>
+    <div class="rules" style="margin-top:2vh;">
+      <div class="rl"><h3>Description</h3><p>Siempre en el context, una línea por skill.</p></div>
+      <div class="rl"><h3>SKILL.md</h3><p>Se abre cuando la tarea coincide. Lista los pasos y qué archivo cubre cada uno.</p></div>
+      <div class="rl"><h3>Sub-skills, scripts, references</h3><p>Se cargan solo cuando llega ese paso.</p></div>
+    </div>
+  </div>
+  <p class="sub wide">Por eso una skill grande casi no ocupa context.</p>
+</section>
+
+<!-- 16 · T+64 · ejemplo de skill -->
+<section class="slide" data-t="T+64">
+  <div class="eyebrow">// 5 · skills · ejemplo</div>
+  <h2>La skill trae<br>su propia verificación.</h2>
+  <div class="tpl" style="white-space:pre-wrap;line-height:1.5;"><span class="y">.claude/skills/trip-report/SKILL.md</span>
+---
+name: trip-report
+description: Escribe el reporte de gastos de un viaje. Úsalo cuando pidan un reporte o resumen de un viaje.
+---
+1. Corre: node index.js &lt;archivo del viaje&gt;
+2. Escribe reports/&lt;nombre del viaje&gt;.md con una tabla: persona | pagó | balance
+3. Termina con quién le paga a quién para saldar.
+<span class="y">4. Verifica que los balances sumen cero. Si no, para y dilo.</span></div>
+</section>
+
+<!-- 17 · T+68 · skills dentro de skills -->
+<section class="slide dark" data-t="T+68">
+  <div class="eyebrow">// 5 · skills · un setup más grande</div>
+  <h2>En un setup más grande:<br>skills <span class="hl">dentro de skills</span>.</h2>
+  <div class="fig"><svg role="img" aria-label="La skill finance con cuatro skills debajo; para pagar facturas solo se carga accounts-payable" viewBox="0 0 1120 480" xmlns="http://www.w3.org/2000/svg"><rect x="250" y="2" width="620" height="60" rx="30" fill="none" stroke="#ffffff" stroke-width="3" stroke-dasharray="10 8"/><text x="560" y="42" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="26" fill="#ffffff">“Paga las facturas de esta semana”</text><line x1="560" y1="62" x2="560" y2="112" stroke="#ffd400" stroke-width="5"/><rect x="350" y="112" width="420" height="112" rx="16" fill="#ffd400" stroke="#ffffff" stroke-width="4"/><text x="560" y="160" text-anchor="middle" font-family="Space Grotesk, Arial, sans-serif" font-size="40" font-weight="700" fill="#0b0b10">finance</text><text x="560" y="198" text-anchor="middle" font-family="JetBrains Mono, Courier New, monospace" font-size="20" fill="#0b0b10">SKILL.md · description</text><line x1="560" y1="224" x2="560" y2="272" stroke="#ffd400" stroke-width="5"/><line x1="131.0" y1="272" x2="989.0" y2="272" stroke="rgba(255,255,255,.38)" stroke-width="3"/><line x1="560" y1="272" x2="417.0" y2="272" stroke="#ffd400" stroke-width="5"/><line x1="131.0" y1="272" x2="131.0" y2="320" stroke="rgba(255,255,255,.38)" stroke-width="3"/><rect x="0" y="320" width="262" height="108" rx="14" fill="none" stroke="rgba(255,255,255,.38)" stroke-width="3"/><text x="131.0" y="362" text-anchor="middle" font-family="JetBrains Mono, Courier New, monospace" font-size="21" font-weight="700" fill="rgba(255,255,255,.6)">bookkeeping</text><text x="131.0" y="400" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="21" fill="rgba(255,255,255,.6)">libros y conciliación</text><text x="131.0" y="466" text-anchor="middle" font-family="JetBrains Mono, Courier New, monospace" font-size="19" font-weight="700" fill="rgba(255,255,255,.38)">no se carga</text><line x1="417.0" y1="272" x2="417.0" y2="320" stroke="#ffd400" stroke-width="5"/><rect x="286" y="320" width="262" height="108" rx="14" fill="#ffd400" stroke="#ffffff" stroke-width="4"/><text x="417.0" y="362" text-anchor="middle" font-family="JetBrains Mono, Courier New, monospace" font-size="21" font-weight="700" fill="#0b0b10">accounts-payable</text><text x="417.0" y="400" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="21" fill="#0b0b10">facturas por pagar</text><text x="417.0" y="466" text-anchor="middle" font-family="JetBrains Mono, Courier New, monospace" font-size="19" font-weight="700" fill="#ffd400">se carga</text><line x1="703.0" y1="272" x2="703.0" y2="320" stroke="rgba(255,255,255,.38)" stroke-width="3"/><rect x="572" y="320" width="262" height="108" rx="14" fill="none" stroke="rgba(255,255,255,.38)" stroke-width="3"/><text x="703.0" y="362" text-anchor="middle" font-family="JetBrains Mono, Courier New, monospace" font-size="21" font-weight="700" fill="rgba(255,255,255,.6)">accounts-receivable</text><text x="703.0" y="400" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="21" fill="rgba(255,255,255,.6)">cobros pendientes</text><text x="703.0" y="466" text-anchor="middle" font-family="JetBrains Mono, Courier New, monospace" font-size="19" font-weight="700" fill="rgba(255,255,255,.38)">no se carga</text><line x1="989.0" y1="272" x2="989.0" y2="320" stroke="rgba(255,255,255,.38)" stroke-width="3"/><rect x="858" y="320" width="262" height="108" rx="14" fill="none" stroke="rgba(255,255,255,.38)" stroke-width="3"/><text x="989.0" y="362" text-anchor="middle" font-family="JetBrains Mono, Courier New, monospace" font-size="21" font-weight="700" fill="rgba(255,255,255,.6)">reporting</text><text x="989.0" y="400" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="21" fill="rgba(255,255,255,.6)">cierre del mes</text><text x="989.0" y="466" text-anchor="middle" font-family="JetBrains Mono, Courier New, monospace" font-size="19" font-weight="700" fill="rgba(255,255,255,.38)">no se carga</text></svg></div>
+  <p class="sub wide">Para empezar, una skill basta. Cuando tu setup crece, el agent lee la description de la skill grande y abre solo la parte que la tarea necesita. Lo mismo con slides: una skill de presentaciones, con una parte para Google Slides y otra para PowerPoint.</p>
+</section>
+
+<!-- 18 · T+70 · commands -->
+<section class="slide" data-t="T+70">
+  <div class="eyebrow">// 5 · commands</div>
+  <h2>Un command es un prompt<br>que corres <span class="hl">por nombre</span>.</h2>
+  <div class="loop">
+    <div class="step"><span class="n">tuyo</span><h3>Prompt guardado</h3><p><code>.claude/commands/review.md</code> se vuelve <code>/review</code> (o el equivalente en tu agent). Acepta argumentos: <code>/review src/split.js</code></p></div>
+    <div class="step"><span class="n">ya vienen</span><h3>Built-in</h3><p><code>/clear</code>, <code>/compact</code>, <code>/context</code>, <code>/mcp</code> y <code>/permissions</code>.</p></div>
+    <div class="step"><span class="n">la diferencia</span><h3>¿Command o skill?</h3><p>El command lo disparas tú. La skill la escoge el agent por su description.</p></div>
+  </div>
+  <p class="sub wide">Si siempre quieres decidir cuándo corre, hazlo command. Si el agent debe darse cuenta solo de cuándo aplica, hazlo skill.</p>
+</section>
+
+<!-- 19 · T+72 · CLI vs MCP -->
+<section class="slide" data-t="T+72">
+  <div class="eyebrow">// 6 · tools</div>
+  <h2>CLI o MCP: dos formas de darle<br><span class="hl">nuevos poderes</span>.</h2>
+  <div class="rules g2">
+    <div class="rl"><h3>CLI</h3><p>Un comando que el agent corre en la terminal: git, gh, npm, psql, gcloud. Cero setup si ya está instalado, el agent ya conoce la mayoría, y se combinan con pipes y scripts.</p></div>
+    <div class="rl"><h3>MCP</h3><p>Un server que le da al agent tools listas: Notion, Slack, Figma, una base de datos, un navegador. Para sistemas sin una buena CLI, maneja el login por ti y funciona donde no hay terminal.</p></div>
+  </div>
+  <p class="sub wide">Regla práctica: primero CLI si existe. Agrega MCP cuando no hay, o el agent no tiene terminal. La lista de tools de cada MCP server cuesta context, así que conecta solo lo que la tarea necesita.</p>
+</section>
+
+<!-- 20 · T+80 · subagents -->
 <section class="slide dark" data-t="T+80">
-  <div class="eyebrow">// cuando corras el p3, te va a pasar una de estas</div>
-  <h2>Las tres son<br>buenas noticias.</h2>
+  <div class="eyebrow">// 7 · subagents</div>
+  <h2>Manda un helper con su<br>propio context <span class="hl">limpio</span>.</h2>
+  <div class="loop">
+    <div class="step"><span class="n">cómo funciona</span><h3>Delega</h3><p>El subagent trabaja en un context nuevo y devuelve solo un resumen corto.</p></div>
+    <div class="step"><span class="n">úsalo para</span><h3>Trabajo pesado</h3><p>Buscar en un codebase grande, revisar un diff, investigar docs, correr checks en paralelo.</p></div>
+    <div class="step"><span class="n">cuidado</span><h3>No ve tu chat</h3><p>Dale un brief claro. En total gasta más tokens.</p></div>
+  </div>
+  <p class="sub wide">Define los tuyos como un archivo en el repo (Claude Code: <code>.claude/agents/reviewer.md</code>) con nombre, descripción, sus tools y sus instrucciones.</p>
+</section>
+
+<!-- 21 · T+88 · permissions -->
+<section class="slide" data-t="T+88">
+  <div class="eyebrow">// 8 · permissions y commands</div>
+  <h2>Decide qué corre solo<br>y qué necesita <span class="hl">tu sí</span>.</h2>
+  <div class="loop">
+    <div class="step"><span class="n">allow</span><h3>Seguro y frecuente</h3><p>Leer archivos, correr los tests, git status.</p></div>
+    <div class="step"><span class="n">ask</span><h3>Todo lo nuevo</h3><p>Installs, llamadas de red, editar config.</p></div>
+    <div class="step"><span class="n">deny</span><h3>Nunca solo</h3><p>Push a main, leer .env, rm -rf, producción.</p></div>
+  </div>
+  <p class="sub wide">Empieza estricto y afloja con la confianza. El plan mode lee pero no edita. Los commands son prompts guardados que corres por nombre, como <code>/review</code>: las mismas palabras siempre.</p>
+</section>
+
+<!-- 22 · T+95 · compartir -->
+<section class="slide" data-t="T+95">
+  <div class="eyebrow">// 9 · compartir tu setup</div>
+  <h2>Tu setup es código.<br><span class="hl">Ponlo en el repo</span>.</h2>
+  <div class="terms">
+    <div class="term"><span class="t">AGENTS.md</span><span class="d">reglas del proyecto · se sube</span></div>
+    <div class="term"><span class="t">.claude/skills, commands, agents</span><span class="d">skills, commands, subagents · se sube</span></div>
+    <div class="term"><span class="t">.claude/settings.json</span><span class="d">permissions y hooks del equipo · se sube</span></div>
+    <div class="term"><span class="t">.mcp.json</span><span class="d">MCP servers del equipo, keys como ${ENV_VARS} · se sube</span></div>
+    <div class="term"><span class="t">.claude/settings.local.json</span><span class="d">tus overrides personales · va en .gitignore</span></div>
+    <div class="term"><span class="t">.env, tokens, keys</span><span class="d">secretos · nunca</span></div>
+  </div>
+</section>
+
+<!-- 23 · T+98 · mismo repo, otro agent -->
+<section class="slide" data-t="T+98">
+  <div class="eyebrow">// 9 · compartir tu setup · antigravity</div>
+  <h2>El mismo repo,<br><span class="hl">otro agent</span>.</h2>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:2.4vw;align-items:start;">
+    <div class="tpl" style="white-space:pre;line-height:1.55;"><span class="y">Claude Code</span>
+mi-repo/
+  AGENTS.md
+  CLAUDE.md        ← @AGENTS.md
+  .mcp.json
+  .claude/
+    settings.json  ← permissions
+    skills/release/SKILL.md
+    commands/review.md
+    agents/reviewer.md</div>
+    <div class="tpl" style="white-space:pre;line-height:1.55;"><span class="y">Antigravity</span>
+mi-repo/
+  AGENTS.md        ← también lo lee
+  .agents/
+    rules/*.md     ← reglas extra
+    mcp_config.json
+    skills/release/SKILL.md
+    skills/review/SKILL.md ← /review
+
+  permissions: por usuario, en Settings</div>
+  </div>
+  <p class="sub wide">Misma idea, otra carpeta: .claude/ se vuelve .agents/. En Antigravity una skill también es el slash command, y los permissions se quedan con cada persona. Subagents: revisa la doc de Antigravity.</p>
+</section>
+
+<!-- 24 · T+100 · tu turno -->
+<section class="slide pop" data-t="T+100">
+  <div class="eyebrow">// tu turno · 15 min</div>
+  <h2>Deja tu proyecto<br>listo para agents.</h2>
   <ol class="big">
-    <li><strong>Citó el AGENTS.md.</strong> Funcionó. Dilo en el chat.</li>
-    <li><strong>Acertó pero no lo mencionó.</strong> Lo dedujo del código: esa línea sobra. <span class="hl">La más interesante.</span></li>
-    <li><strong>Se equivocó.</strong> Ya sabes cuál es la primera regla que te falta.</li>
+    <li>Pídele a tu agent un draft de AGENTS.md: comandos, reglas, qué significa done. Menos de 25 líneas.</li>
+    <li>Abre una sesión nueva y dale una tarea real. ¿Corre tu verificación?</li>
+    <li>Convierte algo que repites en una skill.</li>
+    <li>Haz allow de tu comando de tests. Haz commit del setup. Comparte el repo.</li>
   </ol>
 </section>
 
-<!-- 20 · T+92 -->
-<section class="slide blue" data-t="T+92">
-  <div class="eyebrow">// todos a la vez</div>
-  <h2>Una línea que<br>se ganó su lugar.</h2>
-  <div class="tpl"><span class="y">[nombre]</span> | ¿citó el AGENTS.md? sí / no / se equivocó | <span class="y">UNA línea de tu archivo</span></div>
-  <p class="sub wide">La línea concreta de alguien más enseña más que la regla abstracta.</p>
-</section>
-
-<!-- 21 · T+95 -->
-<section class="slide pop" data-t="T+95">
-  <div class="eyebrow">// cuatro minutos cada uno · te corto y no es personal</div>
-  <h2>Contesta estas tres.</h2>
-  <ol class="big">
-    <li>¿Qué línea escribiste?</li>
-    <li>¿La citó, o la adivinó?</li>
-    <li>¿Qué NO pusiste, y ahora crees que debiste?</li>
-  </ol>
-</section>
-
-<!-- 22 · T+112 -->
-<section class="slide dark" data-t="T+112">
-  <div class="eyebrow">// para el martes 20</div>
-  <h2>Trae un diff<br>que <span class="hl">no te guste</span>.</h2>
-  <ul class="big">
-    <li>Corre el P3 dos veces más, en sesiones limpias.</li>
-    <li>Cada vez que te dé rabia, <strong>una línea</strong> al AGENTS.md. Una.</li>
-    <li>Trae algo que el agent escribió y que <strong>no aceptarías en un pull request</strong>.</li>
-  </ul>
-  <p class="sub wide">Y no lo arregles. Ese diff es la clase del martes 20.</p>
-</section>
-
-<!-- 23 · T+112 -->
-<section class="slide pop" data-t="T+112">
-  <div class="eyebrow">// martes 20, misma hora, mismo link</div>
-  <h2>Hoy le dijiste<br>qué saber.</h2>
-  <p class="sub" style="max-width:44ch;">El martes 20 revisamos lo que escribe, y aprendes a empujarle de vuelta.</p>
+<!-- 25 · T+115 · próxima -->
+<section class="slide dark" data-t="T+115">
+  <div class="eyebrow">// martes 22 de diciembre</div>
+  <h2>La próxima:<br>el <span class="hl">Software Factory</span>.</h2>
+  <p class="sub wide">Las piezas de hoy se vuelven una fábrica compartida que un equipo pequeño puede operar: reglas, skills, subagents y checks.</p>
   <div class="url">eonoe.github.io/<wbr>coding-agents-101</div>
 </section>
 
