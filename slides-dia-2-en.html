@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Coding Agents 101 - Session 2 · slides</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23ffd400'/%3E%3Ctext x='16' y='21' font-family='monospace' font-size='14' font-weight='700' text-anchor='middle' fill='%230b0b10'%3ETL%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/slides.css">
+</head>
+<body>
+
+<!-- Deck de la sesión 2 de la cohorte de diciembre (jue 17 dic): una clase de dos
+     horas con todo lo general sobre agents. El deck de octubre (Context) sigue en
+     el historial de git. -->
+
+<!-- 1 · pre -->
+<section class="slide on pop" data-t="pre">
+  <div class="eyebrow">// coding agents 101 · session 2</div>
+  <h1>How agents<br>really work.</h1>
+  <p class="sub wide">And how to make them yours. The loop, tools, verification, context, memory, AGENTS.md, skills, CLI vs MCP, subagents, permissions, and sharing your setup.</p>
+</section>
+
+<!-- 2 · T+0 · por qué importa -->
+<section class="slide" data-t="T+0">
+  <div class="eyebrow">// why today matters</div>
+  <h2>It worked on my laptop.<br>Then <span class="hl">a teammate</span> tried it.</h2>
+  <p class="sub wide">Seven projects, real outputs, Excel reports with exact tabs and formats. Handed to a colleague, none of it came out the same.</p>
+  <p class="sub wide">The know-how lived in a chat history. Today we move it into the repo, where the agent and your team can find it.</p>
+</section>
+
+<!-- 3 · T+2 · agenda -->
+<section class="slide" data-t="T+2">
+  <div class="eyebrow">// today · two hours · a live demo for every idea</div>
+  <h2>Every idea,<br>then a live demo.</h2>
+  <div class="terms">
+    <div class="term"><span class="t">the loop and tools</span><span class="d">the agent fixes a failing test alone</span></div>
+    <div class="term"><span class="t">verification</span><span class="d">same task, with and without a check</span></div>
+    <div class="term"><span class="t">context</span><span class="d">what fills the window, and how to reset it</span></div>
+    <div class="term"><span class="t">AGENTS.md and memory</span><span class="d">one file changes every new session</span></div>
+    <div class="term"><span class="t">skills</span><span class="d">a repeatable report, packed in the repo</span></div>
+    <div class="term"><span class="t">CLI vs MCP, subagents</span><span class="d">two ways to give tools; delegating work</span></div>
+    <div class="term"><span class="t">permissions and sharing</span><span class="d">what runs alone, and what your team gets</span></div>
+    <div class="term"><span class="t">your turn</span><span class="d">your own project, agent-ready</span></div>
+  </div>
+</section>
+
+<!-- 4 · T+4 · el loop -->
+<section class="slide dark" data-t="T+4">
+  <div class="eyebrow">// 1 · foundations</div>
+  <h2>An agent is a model,<br>tools and a <span class="hl">loop</span>.</h2>
+  <div class="loop">
+    <div class="step"><span class="n">1 · Gather</span><h3>Understands the task</h3><p>Reads files, searches, runs commands.</p></div>
+    <div class="step"><span class="n">2 · Act</span><h3>Makes the change</h3><p>Edits code or runs a command.</p></div>
+    <div class="step"><span class="n">3 · Verify</span><h3>Checks the result</h3><p>Runs the tests, reads the output, looks at the result.</p></div>
+    <div class="step"><span class="n">4 · Repeat or stop</span><h3>Keeps going or stops</h3><p>Until the check passes or it needs you.</p></div>
+  </div>
+  <p class="sub wide">A chatbot answers once. An agent keeps acting on the result of its last action. Your job: the goal, the limits and the check.</p>
+</section>
+
+<!-- 5 · T+7 · tools -->
+<section class="slide dark" data-t="T+7">
+  <div class="eyebrow">// 1 · foundations</div>
+  <h2>The model never touches<br>your machine. It <span class="hl">asks</span>.</h2>
+  <ol class="big">
+    <li>The harness tells the model which tools exist: read, edit, bash, search.</li>
+    <li>The model replies with a tool call: run <code>node --test</code>.</li>
+    <li>The harness checks permissions, runs it, and pastes the output back.</li>
+    <li>The model reads the output and decides the next step.</li>
+  </ol>
+  <p class="sub wide">Everything the agent can do is a tool you can see, allow or block. Every result it sees lands in its context.</p>
+</section>
+
+<!-- 6 · T+10 · demo -->
+<section class="slide pop" data-t="T+10">
+  <div class="eyebrow">// live demo</div>
+  <h2>Watch the loop.</h2>
+  <p class="sub wide">A failing test, one sentence of instructions, and no help from us.</p>
+  <div class="tpl">Run the tests. One is failing. Fix it without changing the test, then run the tests again.</div>
+</section>
+
+<!-- 7 · T+16 · verificación -->
+<section class="slide" data-t="T+16">
+  <div class="eyebrow">// 2 · verification</div>
+  <h2>An agent without a check<br>is <span class="hl">guessing</span>.</h2>
+  <div class="loop">
+    <div class="step"><span class="n">tests</span><h3>The strongest</h3><p>Ask for the test first, see it fail, then fix.</p></div>
+    <div class="step"><span class="n">linters and types</span><h3>Cheap</h3><p>Fast, and they catch a whole class of mistakes on every edit.</p></div>
+    <div class="step"><span class="n">run the app</span><h3>See it</h3><p>Start it, call the endpoint, open the page, take a screenshot.</p></div>
+    <div class="step"><span class="n">you</span><h3>Read the diff</h3><p>Done means it passed the check, not that the agent said done.</p></div>
+  </div>
+  <p class="sub wide">Write the check into your prompt and into AGENTS.md: <em>“Run node --test before saying done.”</em> Hooks can run it automatically after every edit.</p>
+</section>
+
+<!-- 8 · T+26 · context -->
+<section class="slide dark" data-t="T+26">
+  <div class="eyebrow">// 3 · context</div>
+  <h2>The context window is<br>the agent’s whole <span class="hl">world</span>.</h2>
+  <ol class="big">
+    <li>The tool’s own instructions and tool list.</li>
+    <li>Your AGENTS.md and any MCP tool definitions.</li>
+    <li>Every file it read and every command output.</li>
+    <li>Your whole conversation so far.</li>
+  </ol>
+  <p class="sub wide">Everything costs tokens. As the window fills, older details get summarized or lost, and quality drops well before it’s full.</p>
+</section>
+
+<!-- 9 · T+32 · hábitos -->
+<section class="slide" data-t="T+32">
+  <div class="eyebrow">// 3 · context</div>
+  <h2>Keep the window clean.</h2>
+  <div class="rules g2">
+    <div class="rl"><h3>One task per session</h3><p>Start fresh for the next one.</p></div>
+    <div class="rl"><h3>Clear and compact</h3><p><code>/clear</code> between tasks, <code>/compact</code> on a long one.</p></div>
+    <div class="rl"><h3>Point to files</h3><p><code>@path</code> instead of pasting them.</p></div>
+    <div class="rl"><h3>Plan first</h3><p>On anything big, then execute the plan in a clean session.</p></div>
+  </div>
+  <p class="sub wide">Match the model to the task: fast for small edits, strongest for design and debugging.</p>
+</section>
+
+<!-- 10 · T+38 · AGENTS.md -->
+<section class="slide" data-t="T+38">
+  <div class="eyebrow">// 4 · AGENTS.md</div>
+  <h2>A README<br>for <span class="hl">agents</span>.</h2>
+  <div class="loop">
+    <div class="step"><span class="n">what goes in</span><h3>What the code doesn’t say</h3><p>How to build, test and run. Conventions. What never to touch. What “done” means here.</p></div>
+    <div class="step"><span class="n">what stays out</span><h3>Dead weight</h3><p>Secrets and keys. Long docs (link to them). What the code already says.</p></div>
+  </div>
+  <p class="sub wide">Every line is read on every task, so keep it short. Where your agent uses another file name, point that file to it (Claude Code: a <code>CLAUDE.md</code> that says <code>@AGENTS.md</code>).</p>
+</section>
+
+<!-- 11 · T+42 · ejemplo -->
+<section class="slide" data-t="T+42">
+  <div class="eyebrow">// 4 · AGENTS.md · example</div>
+  <h2>Short, specific,<br>checkable.</h2>
+  <div class="tpl" style="white-space:pre-wrap;line-height:1.5;"><span class="y"># AGENTS.md</span>
+Trip expense splitter. Node 20, no dependencies.
+
+<span class="y">## Commands</span>
+- Run: node index.js trip.json
+- Test: node --test
+
+<span class="y">## Rules</span>
+- Money is integer cents. Never floats.
+- Every change gets a test.
+- Don't edit the tests to make them pass.
+
+<span class="y">## Done means</span>
+node --test passes and the README example still runs.</div>
+</section>
+
+<!-- 12 · T+48 · memoria -->
+<section class="slide" data-t="T+48">
+  <div class="eyebrow">// 4 · memory</div>
+  <h2>If you explain it twice, put it<br>in <span class="hl">AGENTS.md</span> or a skill.</h2>
+  <div class="terms">
+    <div class="term"><span class="t">session</span><span class="d">lives in the chat; only this session, until /clear</span></div>
+    <div class="term"><span class="t">project</span><span class="d">AGENTS.md, skills, docs in the repo; everyone who clones it</span></div>
+    <div class="term"><span class="t">personal</span><span class="d">a file in your home folder; only you, every project</span></div>
+    <div class="term"><span class="t">the rule</span><span class="d">the agent doesn’t remember yesterday. The repo does.</span></div>
+  </div>
+</section>
+
+<!-- 13 · T+54 · company brain -->
+<section class="slide" data-t="T+54">
+  <div class="eyebrow">// 4 · memory, scaled up</div>
+  <h2>From second brain<br>to <span class="hl">company brain</span>.</h2>
+  <div class="loop">
+    <div class="step"><span class="n">personal</span><h3>Your notes</h3><p>They stay on your machine and feed only your agent.</p></div>
+    <div class="step"><span class="n">project</span><h3>The repo</h3><p>AGENTS.md, skills, docs/decisions. The team gets it with git.</p></div>
+    <div class="step"><span class="n">company</span><h3>Everything else</h3><p>Wiki, Notion, Drive, tickets, Slack. The agent searches it through MCP or a search index and reads only what’s relevant.</p></div>
+  </div>
+  <p class="sub wide"><strong>Where it goes wrong:</strong> stale or conflicting docs (the agent trusts both), access, secrets and personal data, and nobody owning the curation. Ask it to cite the doc it used.</p>
+</section>
+
+<!-- 14 · T+60 · skills -->
+<section class="slide" data-t="T+60">
+  <div class="eyebrow">// 5 · skills</div>
+  <h2>A skill is a task<br>the agent learns <span class="hl">once</span>.</h2>
+  <div class="loop">
+    <div class="step"><span class="n">a folder</span><h3>SKILL.md</h3><p>A name, a description and the steps. Scripts and templates sit beside it.</p></div>
+    <div class="step"><span class="n">loaded on demand</span><h3>When it’s needed</h3><p>The agent sees only the description until a task needs it, so it barely touches the context.</p></div>
+    <div class="step"><span class="n">through git</span><h3>Shared</h3><p>Your teammate gets the same report, same tabs, same format, every time.</p></div>
+  </div>
+  <p class="sub wide">AGENTS.md is how we work here, always on. A skill is how to do one job, loaded when needed.</p>
+</section>
+
+<!-- 15 · T+62 · estructura de una skill -->
+<section class="slide dark" data-t="T+62">
+  <div class="eyebrow">// 5 · skills · structure</div>
+  <h2>A skill isn’t a list.<br>It’s a <span class="hl">tree</span>.</h2>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:2.4vw;align-items:start;">
+    <div class="tpl" style="white-space:pre;line-height:1.6;"><span class="y">.claude/skills/release/</span>
+  SKILL.md        ← name + description
+  changelog.md    ← sub-skill
+  version.md      ← sub-skill
+  deploy-check.md ← sub-skill
+  scripts/
+    smoke-test.sh
+  references/
+    semver.md</div>
+    <div class="rules" style="margin-top:2vh;">
+      <div class="rl"><h3>Description</h3><p>Always in context, one line per skill.</p></div>
+      <div class="rl"><h3>SKILL.md</h3><p>Opens when the task matches. It lists the steps and which file covers each one.</p></div>
+      <div class="rl"><h3>Sub-skills, scripts, references</h3><p>Loaded only when that step comes up.</p></div>
+    </div>
+  </div>
+  <p class="sub wide">That’s why a big skill still costs almost no context.</p>
+</section>
+
+<!-- 16 · T+64 · ejemplo de skill -->
+<section class="slide" data-t="T+64">
+  <div class="eyebrow">// 5 · skills · example</div>
+  <h2>The skill carries<br>its own check.</h2>
+  <div class="tpl" style="white-space:pre-wrap;line-height:1.5;"><span class="y">.claude/skills/trip-report/SKILL.md</span>
+---
+name: trip-report
+description: Writes the expense report for a trip. Use when asked for a trip report or summary.
+---
+1. Run: node index.js &lt;trip file&gt;
+2. Write reports/&lt;trip name&gt;.md with a table: person | paid | balance
+3. End with who pays whom to settle up.
+<span class="y">4. Check balances add up to zero. If not, stop and say so.</span></div>
+</section>
+
+<!-- 17 · T+68 · skills dentro de skills -->
+<section class="slide" data-t="T+68">
+  <div class="eyebrow">// 5 · skills · a bigger setup</div>
+  <h2>In a bigger setup:<br>skills <span class="hl">inside skills</span>.</h2>
+  <div class="fig"><svg role="img" aria-label="The finance skill with four skills under it; to pay bills, only accounts-payable loads" viewBox="0 0 1120 480" xmlns="http://www.w3.org/2000/svg"><rect x="250" y="2" width="620" height="60" rx="30" fill="none" stroke="#0b0b10" stroke-width="3" stroke-dasharray="10 8"/><text x="560" y="42" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="26" fill="#0b0b10">“Pay this week’s bills”</text><line x1="560" y1="62" x2="560" y2="112" stroke="#0b0b10" stroke-width="5"/><rect x="350" y="112" width="420" height="112" rx="16" fill="#ffd400" stroke="#0b0b10" stroke-width="4"/><text x="560" y="160" text-anchor="middle" font-family="Space Grotesk, Arial, sans-serif" font-size="40" font-weight="700" fill="#0b0b10">finance</text><text x="560" y="198" text-anchor="middle" font-family="JetBrains Mono, Courier New, monospace" font-size="20" fill="#0b0b10">SKILL.md · description</text><line x1="560" y1="224" x2="560" y2="272" stroke="#0b0b10" stroke-width="5"/><line x1="131.0" y1="272" x2="989.0" y2="272" stroke="rgba(11,11,16,.3)" stroke-width="3"/><line x1="560" y1="272" x2="417.0" y2="272" stroke="#0b0b10" stroke-width="5"/><line x1="131.0" y1="272" x2="131.0" y2="320" stroke="rgba(11,11,16,.3)" stroke-width="3"/><rect x="0" y="320" width="262" height="108" rx="14" fill="none" stroke="rgba(11,11,16,.3)" stroke-width="3"/><text x="131.0" y="362" text-anchor="middle" font-family="JetBrains Mono, Courier New, monospace" font-size="21" font-weight="700" fill="rgba(11,11,16,.5)">bookkeeping</text><text x="131.0" y="400" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="21" fill="rgba(11,11,16,.5)">ledger and reconciling</text><text x="131.0" y="466" text-anchor="middle" font-family="JetBrains Mono, Courier New, monospace" font-size="19" font-weight="700" fill="rgba(11,11,16,.3)">not loaded</text><line x1="417.0" y1="272" x2="417.0" y2="320" stroke="#0b0b10" stroke-width="5"/><rect x="286" y="320" width="262" height="108" rx="14" fill="#ffd400" stroke="#0b0b10" stroke-width="4"/><text x="417.0" y="362" text-anchor="middle" font-family="JetBrains Mono, Courier New, monospace" font-size="21" font-weight="700" fill="#0b0b10">accounts-payable</text><text x="417.0" y="400" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="21" fill="#0b0b10">bills to pay</text><text x="417.0" y="466" text-anchor="middle" font-family="JetBrains Mono, Courier New, monospace" font-size="19" font-weight="700" fill="#1f1ce0">loaded</text><line x1="703.0" y1="272" x2="703.0" y2="320" stroke="rgba(11,11,16,.3)" stroke-width="3"/><rect x="572" y="320" width="262" height="108" rx="14" fill="none" stroke="rgba(11,11,16,.3)" stroke-width="3"/><text x="703.0" y="362" text-anchor="middle" font-family="JetBrains Mono, Courier New, monospace" font-size="21" font-weight="700" fill="rgba(11,11,16,.5)">accounts-receivable</text><text x="703.0" y="400" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="21" fill="rgba(11,11,16,.5)">money owed to you</text><text x="703.0" y="466" text-anchor="middle" font-family="JetBrains Mono, Courier New, monospace" font-size="19" font-weight="700" fill="rgba(11,11,16,.3)">not loaded</text><line x1="989.0" y1="272" x2="989.0" y2="320" stroke="rgba(11,11,16,.3)" stroke-width="3"/><rect x="858" y="320" width="262" height="108" rx="14" fill="none" stroke="rgba(11,11,16,.3)" stroke-width="3"/><text x="989.0" y="362" text-anchor="middle" font-family="JetBrains Mono, Courier New, monospace" font-size="21" font-weight="700" fill="rgba(11,11,16,.5)">reporting</text><text x="989.0" y="400" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="21" fill="rgba(11,11,16,.5)">month-end close</text><text x="989.0" y="466" text-anchor="middle" font-family="JetBrains Mono, Courier New, monospace" font-size="19" font-weight="700" fill="rgba(11,11,16,.3)">not loaded</text></svg></div>
+  <p class="sub wide">One skill is enough to start. As your setup grows, the agent reads the umbrella’s description and opens only the part the task needs. Same idea for slides: one presentations skill, with a part for Google Slides and another for PowerPoint.</p>
+</section>
+
+<!-- 18 · T+70 · commands -->
+<section class="slide" data-t="T+70">
+  <div class="eyebrow">// 5 · commands</div>
+  <h2>A command is a prompt<br>you run <span class="hl">by name</span>.</h2>
+  <div class="loop">
+    <div class="step"><span class="n">yours</span><h3>Saved prompt</h3><p><code>.claude/commands/review.md</code> becomes <code>/review</code> (or your agent’s equivalent). Takes arguments: <code>/review src/split.js</code></p></div>
+    <div class="step"><span class="n">out of the box</span><h3>Built-in</h3><p><code>/clear</code>, <code>/compact</code>, <code>/context</code>, <code>/mcp</code> and <code>/permissions</code> come with the agent.</p></div>
+    <div class="step"><span class="n">the difference</span><h3>Command or skill?</h3><p>You trigger a command. The agent picks a skill by its description.</p></div>
+  </div>
+  <p class="sub wide">If you always want to decide when it runs, make it a command. If the agent should notice when it applies, make it a skill.</p>
+</section>
+
+<!-- 19 · T+72 · CLI vs MCP -->
+<section class="slide" data-t="T+72">
+  <div class="eyebrow">// 6 · tools</div>
+  <h2>CLI or MCP: two ways to give an agent<br><span class="hl">new powers</span>.</h2>
+  <div class="rules g2">
+    <div class="rl"><h3>CLI</h3><p>A command the agent runs in the shell: git, gh, npm, psql, gcloud. No setup if it’s installed, the agent already knows most of them, and pipes and scripts compose.</p></div>
+    <div class="rl"><h3>MCP</h3><p>A server that hands the agent ready-made tools: Notion, Slack, Figma, a database, a browser. For systems with no good CLI, it handles sign-in for you and works where there’s no shell.</p></div>
+  </div>
+  <p class="sub wide">Rule of thumb: CLI first when one exists. Add MCP when there isn’t one, or the agent has no shell. Every MCP server’s tool list costs context, so connect only what the task needs.</p>
+</section>
+
+<!-- 20 · T+80 · subagents -->
+<section class="slide dark" data-t="T+80">
+  <div class="eyebrow">// 7 · subagents</div>
+  <h2>Send a helper with its own<br><span class="hl">clean</span> window.</h2>
+  <div class="loop">
+    <div class="step"><span class="n">how it works</span><h3>Delegate</h3><p>The subagent works in a fresh context and returns only a short summary.</p></div>
+    <div class="step"><span class="n">use it for</span><h3>Heavy lifting</h3><p>Searching a big codebase, reviewing a diff, researching docs, running checks in parallel.</p></div>
+    <div class="step"><span class="n">watch out</span><h3>It can’t see your chat</h3><p>Give it a clear brief. It costs more tokens overall.</p></div>
+  </div>
+  <p class="sub wide">Define your own as a file in the repo (Claude Code: <code>.claude/agents/reviewer.md</code>) with a name, a description, its tools and its instructions.</p>
+</section>
+
+<!-- 21 · T+88 · permissions -->
+<section class="slide" data-t="T+88">
+  <div class="eyebrow">// 8 · permissions and commands</div>
+  <h2>Decide what runs alone<br>and what needs <span class="hl">your yes</span>.</h2>
+  <div class="loop">
+    <div class="step"><span class="n">allow</span><h3>Safe and frequent</h3><p>Read files, run the tests, git status.</p></div>
+    <div class="step"><span class="n">ask</span><h3>Anything new</h3><p>Installs, network calls, editing config.</p></div>
+    <div class="step"><span class="n">deny</span><h3>Never alone</h3><p>Pushing to main, reading .env, rm -rf, production.</p></div>
+  </div>
+  <p class="sub wide">Start strict and loosen as you trust it. Plan mode reads but doesn’t edit. Commands are saved prompts you run by name, like <code>/review</code>: same words every time.</p>
+</section>
+
+<!-- 22 · T+95 · compartir -->
+<section class="slide" data-t="T+95">
+  <div class="eyebrow">// 9 · sharing your setup</div>
+  <h2>Your setup is code.<br><span class="hl">Put it in the repo</span>.</h2>
+  <div class="terms">
+    <div class="term"><span class="t">AGENTS.md</span><span class="d">project rules · commit it</span></div>
+    <div class="term"><span class="t">.claude/skills, commands, agents</span><span class="d">skills, commands, subagents · commit it</span></div>
+    <div class="term"><span class="t">.claude/settings.json</span><span class="d">team permissions and hooks · commit it</span></div>
+    <div class="term"><span class="t">.mcp.json</span><span class="d">team MCP servers, keys as ${ENV_VARS} · commit it</span></div>
+    <div class="term"><span class="t">.claude/settings.local.json</span><span class="d">your personal overrides · gitignore it</span></div>
+    <div class="term"><span class="t">.env, tokens, keys</span><span class="d">secrets · never</span></div>
+  </div>
+</section>
+
+<!-- 23 · T+98 · mismo repo, otro agent -->
+<section class="slide" data-t="T+98">
+  <div class="eyebrow">// 9 · sharing your setup · antigravity</div>
+  <h2>Same repo,<br><span class="hl">another agent</span>.</h2>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:2.4vw;align-items:start;">
+    <div class="tpl" style="white-space:pre;line-height:1.55;"><span class="y">Claude Code</span>
+my-repo/
+  AGENTS.md
+  CLAUDE.md        ← @AGENTS.md
+  .mcp.json
+  .claude/
+    settings.json  ← permissions
+    skills/release/SKILL.md
+    commands/review.md
+    agents/reviewer.md</div>
+    <div class="tpl" style="white-space:pre;line-height:1.55;"><span class="y">Antigravity</span>
+my-repo/
+  AGENTS.md        ← read too
+  .agents/
+    rules/*.md     ← extra rules
+    mcp_config.json
+    skills/release/SKILL.md
+    skills/review/SKILL.md ← /review
+
+  permissions: per user, in Settings</div>
+  </div>
+  <p class="sub wide">Same idea, another folder: .claude/ becomes .agents/. In Antigravity a skill is also the slash command, and permissions stay with each person, not in the repo. Subagents: check Antigravity’s docs.</p>
+</section>
+
+<!-- 24 · T+100 · tu turno -->
+<section class="slide pop" data-t="T+100">
+  <div class="eyebrow">// your turn · 15 min</div>
+  <h2>Make your own project<br>agent-ready.</h2>
+  <ol class="big">
+    <li>Ask your agent to draft an AGENTS.md: commands, rules, what done means. Edit it to under 25 lines.</li>
+    <li>Start a fresh session and give it one real task. Does it run your check?</li>
+    <li>Turn one thing you repeat into a skill.</li>
+    <li>Allow your test command. Commit the setup. Share the repo.</li>
+  </ol>
+</section>
+
+<!-- 25 · T+115 · próxima -->
+<section class="slide dark" data-t="T+115">
+  <div class="eyebrow">// next session · tuesday, december 22</div>
+  <h2>Next up:<br>the <span class="hl">Software Factory</span>.</h2>
+  <p class="sub wide">Today’s pieces become one shared factory a small team can run: rules, skills, subagents and checks.</p>
+  <div class="url">eonoe.github.io/<wbr>coding-agents-101</div>
+</section>
+
+<div class="bar" id="bar"></div>
+<div class="num" id="num"></div>
+<div class="tmark" id="tmark"></div>
+<div class="hint">← → space · f fullscreen · o index</div>
+
+<div id="ov"><h3>Index - click to jump (o / esc to close)</h3><ol id="ovl"></ol></div>
+
+<script src="assets/slides.js"></script>
+
+</body>
+</html>

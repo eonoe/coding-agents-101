@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Day 1 - Put a coding agent to work</title>
+<meta name="description" content="Session 1 of Coding Agents 101: the loop, the rules and tonight's prompts.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23ffd400'/%3E%3Ctext x='16' y='21' font-family='monospace' font-size='14' font-weight='700' text-anchor='middle' fill='%230b0b10'%3ETL%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/kit.css">
+</head>
+<body>
+<div class="marq" aria-hidden="true">
+  <div class="marq-track">
+    <span>· day 1 · put a coding agent to work · gather → act → verify · new branch, no auto-accept </span><span>· day 1 · put a coding agent to work · gather → act → verify · new branch, no auto-accept </span>
+  </div>
+</div>
+
+<header class="hero">
+  <div class="wrap">
+    <nav class="langs" aria-label="Language"><a href="./" hreflang="es">ES</a><a href="en.html" aria-current="true" hreflang="en">EN</a></nav>
+    <div class="tag">// day 1 · Tue, Dec 15</div>
+    <h1>Put a coding agent<br>to work.</h1>
+    <p>Tonight on one page: the loop, the two rules and the prompts to copy. Keep it open in another tab.</p>
+    <div class="meta">
+      <span class="chip">6:00 PM (GMT-4) · 2 hours</span>
+      <a class="chip b" href="https://meet.google.com/qxk-zffm-ojo">Join on Meet →</a>
+      <a class="chip" href="../kit/">Haven't installed yet? → The kit (in Spanish)</a>
+      <a class="chip" href="../slides.html">The slides →</a>
+    </div>
+  </div>
+</header>
+
+<nav class="toc">
+  <div class="wrap toc-in">
+    <a href="#loop">The loop</a>
+    <a href="#capas">The layers</a>
+    <a href="#reglas">The 2 rules</a>
+    <a href="#prompts">The prompts</a>
+    <a href="#tarea">For Thursday</a>
+    <a href="../kit/">The kit</a>
+  </div>
+</nav>
+
+<main>
+<!-- RECAP - sesion del martes 13 de octubre, grabada.
+     PENDIENTE de Noe: los patrones de fallo que salieron en el debrief.
+     Mientras no esten, la seccion solo dice cosas verificables. -->
+<section class="sec" id="recap">
+  <div class="wrap">
+    <div class="eyebrow">// this session already happened</div>
+    <h2>Missed it, or showed up late?</h2>
+    <p class="lead">The session was recorded. Here's <a href="https://drive.google.com/file/d/1FacTuHcTMLsMlzFgMgjAr8sOLIMRYEvT/view?usp=sharing">the recording</a> and here are <a href="../slides.html">the slides</a> (in Spanish). Everything on this page works just the same: you run the prompts exactly like in the session, and you don't need to have been there to do them.</p>
+
+    <div class="note"><strong>Homework for Thursday:</strong> run <a href="#prompts">P1</a> on another repo - ideally a bigger, uglier one than the one from the session - and save the list of files it says it read. That list is what we work with on day 2, so bring it with you.</div>
+
+    <p><a class="btn btn-sm" href="../dia-2/">Go to day 2: Context →</a></p>
+  </div>
+</section>
+
+<!-- LOOP -->
+<section class="sec" id="loop">
+  <div class="wrap">
+    <div class="eyebrow">// tonight's big idea</div>
+    <h2>Autocomplete predicts. An agent runs a loop.</h2>
+    <p class="lead">That's the whole difference, and it's why you work differently. Everything else in these three sessions hangs off this.</p>
+
+    <div class="grid">
+      <div class="card">
+        <span class="k">01 · gather</span>
+        <h3>Gathers context</h3>
+        <p>Reads files, searches, runs commands to figure out where it's standing. What it <em>doesn't</em> read is what's going to cost you later.</p>
+      </div>
+      <div class="card">
+        <span class="k">02 · act</span>
+        <h3>Acts</h3>
+        <p>Writes, edits, runs. This is where it asks you for permission, and where you decide how much you let it do on its own.</p>
+      </div>
+      <div class="card">
+        <span class="k">03 · verify</span>
+        <h3>Verifies</h3>
+        <p>Runs what it wrote and checks whether it worked. It's the step the agent skips, and the one you skip too.</p>
+      </div>
+    </div>
+
+    <div class="note"><strong>When something goes wrong, the diagnosis starts here:</strong> did the gather fail (it didn't read what it needed), the act (it read the right stuff but did it wrong), or the verify (it did it wrong and didn't notice)? It's almost always the gather. That's session 2.</div>
+  </div>
+</section>
+
+<!-- CAPAS -->
+<section class="sec" id="capas">
+  <div class="wrap">
+    <div class="eyebrow">// why there are so many tools</div>
+    <h2>Four layers you can mix.</h2>
+    <p class="lead">The confusion with the names goes away once you see they're different layers, not competitors. Almost everything that looks like a huge decision is just picking something in one layer.</p>
+
+<pre><code>lab        →   Anthropic · OpenAI · Google
+model      →   Opus · GPT · Gemini
+agent      →   the loop + the tools
+interface  →   terminal · GUI · IDE</code></pre>
+
+    <p>The same <strong>model</strong> runs inside different <strong>agents</strong>. The same <strong>agent</strong> gets used from different <strong>interfaces</strong>. <a href="https://opencode.ai"><code>opencode</code></a> is the clearest example: it's an agent that runs models from several labs, so switching models doesn't force you to switch tools.</p>
+
+    <p><strong>What you learn today lives in the agent layer</strong>, the one that doesn't change when you switch providers. That's why it's worth learning it well once.</p>
+
+    <h3>The five questions for any new tool</h3>
+    <p>When you sit down in front of an agent you don't know, this gets you oriented in two minutes:</p>
+    <ol>
+      <li>Where do I type?</li>
+      <li>Where do I see what it's doing?</li>
+      <li>Where does it ask me for permission?</li>
+      <li>Where do I see the diff?</li>
+      <li>How do I reset it?</li>
+    </ol>
+  </div>
+</section>
+
+<!-- REGLAS -->
+<section class="sec" id="reglas">
+  <div class="wrap">
+    <div class="eyebrow">// before you touch your repo</div>
+    <h2>Two rules, tonight no exceptions.</h2>
+
+    <div class="rule">
+      <h3>1 · New branch</h3>
+      <p>Turns any possible disaster into a non-event. If something goes wrong: <code>git checkout .</code> and you lost nothing.</p>
+<pre><code>git checkout -b agente-sesion-1</code></pre>
+      <p style="margin-top:12px;font-size:14.5px;">Don't use the terminal? Ask the coding agent to do it with the phrase from <a href="../kit/#sin-terminal">this section</a> (in Spanish), or work on the practice project ZIP, which is already a throwaway copy.</p>
+    </div>
+
+    <div class="rule">
+      <h3>2 · No auto-accept</h3>
+      <p>Read every permission prompt before you approve it, even if it slows you down. The point today is to <em>see</em> the loop, and auto-accept is exactly what hides it. Starting tomorrow, it's your call.</p>
+    </div>
+  </div>
+</section>
+
+<!-- PROMPTS -->
+<section class="sec" id="prompts">
+  <div class="wrap">
+    <div class="eyebrow">// hour 2 · copy and paste</div>
+    <h2>Three prompts, not one.</h2>
+    <p class="lead">One big prompt gives you back a black box. Three let you see the loop and check each step on its own. Run them in order, in your repo, on the new branch.</p>
+
+    <div class="prompt">
+      <div class="prompt-head">
+        <span class="prompt-n">P1</span>
+        <span class="prompt-t">Gather - make it read before it touches anything</span>
+        <button class="copy" type="button">Copy</button>
+      </div>
+<pre><code>Explore this repository without changing anything.
+
+Explain to me:
+1. What this project does, in 3 sentences.
+2. What the entry point is and how to run it locally.
+3. The 5 most important files or folders, and what each one is for.
+4. One thing that seems confusing, inconsistent or poorly documented to you.
+
+Don't write or change any file yet.
+At the end, tell me exactly which files you read to answer this.</code></pre>
+      <div class="prompt-why"><strong>The last line is half the value.</strong> It shows you what made it into the context and, above all, what it <em>didn't</em> read. If it answered without opening the files that matter, now you know why the answer sounds generic.</div>
+    </div>
+
+    <div class="prompt">
+      <div class="prompt-head">
+        <span class="prompt-n">P2</span>
+        <span class="prompt-t">Act - make it write, with the doubts out in the open</span>
+        <button class="copy" type="button">Copy</button>
+      </div>
+<pre><code>Now write a new file called ONBOARDING.md at the root of the repo.
+
+Audience: a senior person who joins the team on Monday and has never seen
+this code.
+Include: what the project does, how to get it running step by step, the folder
+structure, and the 3 things that most confuse someone new here.
+
+Rules:
+- Only state things you can verify by reading the repo.
+- If you're not sure about something, put it under a "## Unconfirmed"
+  section instead of making it up.
+- Don't change any other file.</code></pre>
+      <div class="prompt-why"><strong>The <code>## Unconfirmed</code> section doesn't stop it from making things up: it makes what it made up visible.</strong> That's the difference between a bug you find today and one you find in production.</div>
+    </div>
+
+    <div class="prompt">
+      <div class="prompt-head">
+        <span class="prompt-n">P3</span>
+        <span class="prompt-t">Verify - make it review its work like it isn't its own</span>
+        <button class="copy" type="button">Copy</button>
+      </div>
+<pre><code>Review the ONBOARDING.md you just wrote as if you were a hostile reviewer.
+For each claim, find the evidence in the repo that backs it up and cite
+the file and line. List everything you CAN'T back up with evidence.</code></pre>
+      <div class="prompt-why"><strong>And then the part that's on you.</strong> Run <code>git status</code> and <code>git diff --stat</code>, read the <code>## Unconfirmed</code> section, and <strong>run one command from the setup it wrote</strong>. If the command doesn't run, there's your first bug.<br><br>No terminal: ask it <em>"show me which files you changed and the diff for each one, and run the first setup command you wrote"</em>. Approve the permissions and read the output. You end up in the same place.</div>
+    </div>
+
+    <div class="warn"><strong>What you report at the end:</strong> one thing the agent claimed that's wrong. Just one. Everybody finds one, and that's exactly what we want to see.</div>
+
+    <h3 id="mas-fondo">Been using agents for a while?</h3>
+
+    <p>If the three above feel too short, do this one instead of P2. Same loop, sharper edge: instead of writing a doc, the agent changes real code, and <strong>you decide the scope before it touches anything</strong>.</p>
+
+    <div class="prompt">
+      <div class="prompt-head">
+        <span class="prompt-n">B1</span>
+        <span class="prompt-t">It proposes - you pick</span>
+        <button class="copy" type="button">Copy</button>
+      </div>
+<pre><code>Without writing any code yet: list 3 small, concrete changes that
+would improve this repo. Each one has to:
+(a) touch at most 2 files,
+(b) be something I can verify works by running a command,
+(c) not change public behavior.
+
+For each one, tell me which files you'd touch and which command I'd run
+to verify it.</code></pre>
+      <div class="prompt-why">The three constraints are the prompt. Without them, "improve this repo" gets you a 900-line refactor that you won't review and will merge anyway.</div>
+    </div>
+
+    <div class="prompt">
+      <div class="prompt-head">
+        <span class="prompt-n">B2</span>
+        <span class="prompt-t">It builds the one you picked</span>
+        <button class="copy" type="button">Copy</button>
+      </div>
+<pre><code>Do number 2. When you're done, tell me exactly which command I need
+to run to verify it works, and what I should see if it's right.</code></pre>
+      <div class="prompt-why">Then you run <strong>P3</strong> on it just like everyone else, and read the diff line by line. Here it really matters: it's code that runs, not prose.</div>
+    </div>
+
+    <p>You report the same thing as everyone else: one thing it got wrong. On this path it's usually hiding in an edge case the agent didn't test.</p>
+  </div>
+</section>
+
+<!-- TAREA -->
+<section class="sec" id="tarea">
+  <div class="wrap">
+    <div class="eyebrow">// for Thursday</div>
+    <h2>Just one thing.</h2>
+    <p class="lead">Run <strong>P1</strong> on a different repo from today's, ideally a bigger, uglier one. Pay attention to the list of files it says it read.</p>
+    <p>Show up Thursday with that list. Session 2 is about why that list is almost never the one you expected, and what to do about it.</p>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="wrap">
+    <div class="daynav">
+      <a href="../kit/">← The kit</a>
+      <a href="../">All days</a>
+      <span class="sep"></span>
+      <a href="../dia-2/">Day 2: Context →</a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <p><strong>Coding Agents 101</strong> - three live sessions · Tuesdays and Thursdays, Dec 15 to 22, 6:00 PM (GMT-4)</p>
+    <p>Meet: <a href="https://meet.google.com/qxk-zffm-ojo">meet.google.com/qxk-zffm-ojo</a>, the same link works for all three. Join 5 minutes early.</p>
+    <p style="margin-top:14px;">We record everything. If you miss one, you still get it. · <a href="../">All days</a> · <a href="../kit/">The kit</a> · <a href="https://eonoe.github.io/">The workshop</a></p>
+  </div>
+</footer>
+</body>
+</html>
+<script>
+document.querySelectorAll('.copy').forEach(function(btn){
+  btn.addEventListener('click', function(){
+    var pre = btn.closest('.prompt').querySelector('pre');
+    function ok(){
+      btn.textContent = 'Copied';
+      btn.classList.add('ok');
+      setTimeout(function(){ btn.textContent = 'Copy'; btn.classList.remove('ok'); }, 1600);
+    }
+    // Safari y navegadores sin permiso de portapapeles: seleccionamos el texto
+    // para que un Cmd-C manual funcione igual.
+    function fallback(){
+      var rango = document.createRange();
+      rango.selectNodeContents(pre);
+      var sel = window.getSelection();
+      sel.removeAllRanges();
+      sel.addRange(rango);
+      btn.textContent = 'Cmd-C';
+      setTimeout(function(){ btn.textContent = 'Copy'; }, 2400);
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(pre.innerText).then(ok, fallback);
+    } else {
+      fallback();
+    }
+  });
+});
+</script>
