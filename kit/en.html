@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The kit - Coding Agents 101</title>
+<meta name="description" content="Install, glossary and downloads for the Coding Agents 101 workshop.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23ffd400'/%3E%3Ctext x='16' y='21' font-family='monospace' font-size='14' font-weight='700' text-anchor='middle' fill='%230b0b10'%3ETL%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/kit.css">
+</head>
+<body>
+<div class="marq" aria-hidden="true">
+  <div class="marq-track">
+    <span>· the kit · install · glossary · downloads · this stays the same across sessions </span><span>· the kit · install · glossary · downloads · this stays the same across sessions </span>
+  </div>
+</div>
+
+<header class="hero">
+  <div class="wrap">
+    <nav class="langs" aria-label="Language"><a href="./" hreflang="es">ES</a><a href="en.html" aria-current="true" hreflang="en">EN</a></nav>
+    <div class="tag">// coding agents 101 · reference</div>
+    <h1>The kit.</h1>
+    <p>What stays the same from one session to the next: how to install, what each word means, and the files you take with you. Each day has its own page; this one works for all of them.</p>
+    <div class="meta">
+      <a class="chip b" href="../">See all the days →</a>
+      <a class="chip" href="https://meet.google.com/qxk-zffm-ojo">Join on Meet</a>
+    </div>
+  </div>
+</header>
+
+<nav class="toc">
+  <div class="wrap toc-in">
+    <a href="#instalar">Install</a>
+    <a href="#sin-terminal">No terminal</a>
+    <a href="#glosario">Glossary</a>
+    <a href="#repo">Example repo</a>
+    <a href="#descargas">Downloads</a>
+    <a href="../">The days</a>
+  </div>
+</nav>
+
+<main>
+<!-- INSTALL -->
+<section class="sec" id="instalar">
+  <div class="wrap">
+    <div class="eyebrow">// step zero</div>
+    <h2>Install just one.</h2>
+    <p class="lead">We look at several tools under the hood, but you work with one. Pick based on what you already use. The loop you learn works the same in all of them.</p>
+
+    <div class="scroll">
+    <table class="tbl">
+      <thead><tr><th>Setup</th><th>Tool</th><th>Install</th><th>Sign in</th></tr></thead>
+      <tbody>
+        <tr class="rec-row">
+          <td><strong>1</strong><br>if you pay for Claude<br><span class="rec">most popular</span></td>
+          <td><strong><a href="https://claude.com/product/claude-code">Claude Code</a></strong><br><code>claude</code></td>
+          <td><code>curl -fsSL https://claude.ai/install.sh | bash</code></td>
+          <td>Type <code>claude</code><br>and sign in through the browser</td>
+        </tr>
+        <tr>
+          <td><strong>2</strong><br>I don't pay</td>
+          <td><strong><a href="https://antigravity.google">Antigravity CLI</a></strong><br><code>agy</code></td>
+          <td><code>curl -fsSL https://antigravity.google/cli/install.sh | bash</code></td>
+          <td>Google account<br>in the browser</td>
+        </tr>
+        <tr>
+          <td><strong>3</strong><br>if you pay for ChatGPT</td>
+          <td><strong><a href="https://github.com/openai/codex">Codex CLI</a></strong><br><code>codex</code></td>
+          <td><code>npm i -g @openai/codex</code></td>
+          <td>Sign in with ChatGPT</td>
+        </tr>
+        <tr class="l4">
+          <td rowspan="2"><strong>4</strong><br>if you already have API keys<br><span style="color:var(--muted);">pick either<br>of the two</span></td>
+          <td><strong><a href="https://opencode.ai">opencode</a></strong><br><code>opencode</code></td>
+          <td><code>curl -fsSL https://opencode.ai/install | bash</code></td>
+          <td><code>/connect</code> <strong>inside</strong> the TUI</td>
+        </tr>
+        <tr class="l4">
+          <td><strong><a href="https://github.com/earendil-works/pi">Pi</a></strong><br><code>pi</code></td>
+          <td><code>npm i -g @earendil-works/pi-coding-agent</code></td>
+          <td><code>/login</code> <strong>inside</strong> the TUI</td>
+        </tr>
+      </tbody>
+    </table>
+    </div>
+
+    <div class="warn"><strong>If you had Gemini CLI:</strong> Google shut it down on June 18, 2026. It was replaced by <a href="https://antigravity.google">Antigravity CLI</a>, which is a different binary (<code>agy</code>), a different installer and a different config. The old command no longer responds.</div>
+
+    <h3>Not a fan of the terminal?</h3>
+
+    <p>Almost all of these agents have a version with windows and a mouse. <strong>It's the same coding agent and the same loop, with a different skin.</strong> It isn't a separate setup: it's your same setup, coming in through another door.</p>
+
+    <div class="scroll">
+    <table class="tbl">
+      <thead><tr><th>Your setup</th><th>With a mouse</th><th>Where</th></tr></thead>
+      <tbody>
+        <tr>
+          <td><strong>1</strong> Claude Code</td>
+          <td>Claude Code, desktop app</td>
+          <td><a href="https://claude.com/download">claude.com/download</a><br>macOS, Windows and Linux</td>
+        </tr>
+        <tr>
+          <td><strong>2</strong> Antigravity</td>
+          <td>Antigravity IDE</td>
+          <td><a href="https://antigravity.google/download">antigravity.google/download</a><br>free, and it's also the no-pay setup here</td>
+        </tr>
+        <tr>
+          <td><strong>3</strong> Codex</td>
+          <td>The ChatGPT desktop app, or the Codex extension for VS Code and JetBrains</td>
+          <td>There's no standalone "Codex" download: go through ChatGPT or your editor</td>
+        </tr>
+        <tr>
+          <td><strong>4</strong> opencode</td>
+          <td>Web interface, served by the same binary</td>
+          <td><code>opencode web</code></td>
+        </tr>
+      </tbody>
+    </table>
+    </div>
+
+    <h3 id="sin-terminal">If the terminal isn't your thing, read this</h3>
+
+    <p>You can do the whole session without typing a single command. It isn't a cut-down version: you do the same task, with the same prompts, and walk away with the same thing. Only the way in changes.</p>
+
+    <p><strong>The way in is <a href="https://antigravity.google/download">Antigravity IDE</a>.</strong> It installs with a double click like any program, it's free and it doesn't ask for a card. The other setups install by pasting commands into a terminal, which is exactly what you want to avoid.</p>
+
+    <ol>
+      <li><strong>Download the IDE</strong> from <a href="https://antigravity.google/download">antigravity.google/download</a> and open it. You sign in with your Google account.</li>
+      <li><strong>Get the practice project without git:</strong> <a href="https://github.com/eonoe/coding-agents-101/archive/refs/heads/main.zip">download the ZIP</a>, unzip it, and in the IDE open the <code>coding-agents-101/example</code> folder.</li>
+      <li><strong>Paste in the three prompts</strong> just like everyone else. They're the same.</li>
+    </ol>
+
+    <p>If you'd rather work on a project of your own and it's already on your computer, open it directly and skip step 2.</p>
+
+    <h3>What about the git commands?</h3>
+
+    <p>In hour 2 there are three git moments: creating the branch, seeing which files changed, and looking at the diff. <strong>You don't type them. You ask the agent.</strong></p>
+
+    <div class="prompt">
+      <div class="prompt-head">
+        <span class="prompt-n">git</span>
+        <span class="prompt-t">Without touching the terminal</span>
+        <button class="copy" type="button">Copy</button>
+      </div>
+<pre><code>Before you touch anything, create a new branch called agent-session-1.
+When you finish the work, show me which files you changed and the diff
+for each one.</code></pre>
+      <div class="prompt-why">It will ask for permission to run the commands. <strong>Say yes and watch it do it.</strong> What you're approving is the Bash tool, and watching it work is literally the topic of the session. You end up understanding the loop better than someone who typed it by hand.</div>
+    </div>
+
+    <p>If you opened the practice project from the ZIP, you don't even need the branch: it's your own throwaway copy. Delete it and download it again if something goes wrong.</p>
+
+    <h3>Two things that confuse everyone</h3>
+
+    <p><strong>The <code>agy</code> installer prints lines that say <code>ERROR</code> and aren't errors.</strong> You'll see something like this:</p>
+<pre><code>ERROR: logging before google.Init: I0815 ... Appending PATH export to profile ...</code></pre>
+    <p>They're informational messages with the wrong label. If at the end you see <code>✅ Antigravity CLI installed successfully</code>, you're good. If you then type <code>agy</code> and nothing shows up, close the terminal and open it again: the installer changed your PATH.</p>
+
+    <p><strong>The "free models" in <a href="https://opencode.ai">opencode</a> don't work right after you install it.</strong> The installer says it includes free models and <code>opencode models</code> lists several with <code>-free</code> in the name, but if you try to use them you get <code>Model ... is not supported</code>. First you have to run <code>/connect</code> inside the TUI, and that asks for an account and billing details.</p>
+
+    <p>The same goes for <a href="https://github.com/earendil-works/pi">Pi</a>: it's <em>bring your own key</em> by design, so without a key from some provider it won't start. <strong>The full setup 4 assumes you already have a way to pay for a model. If not, go with setup 2.</strong></p>
+
+    <h3>The acid test</h3>
+    <p>Open your coding agent inside a project folder and ask it to explain a file. If it answers, you're ready.</p>
+  </div>
+</section>
+
+<!-- GLOSSARY -->
+<section class="sec" id="glosario">
+  <div class="wrap">
+    <div class="eyebrow">// vocabulary</div>
+    <h2>Seven words are enough.</h2>
+    <p class="lead">They're the ones that change what you write. We add the rest of the vocabulary as we need it.</p>
+
+    <div class="gl">
+      <div class="gl-row"><div class="gl-t">agent</div><div class="gl-d">A program that runs the <strong>gather → act → verify</strong> loop with real tools. It isn't a chat that writes code: it reads your files and runs commands.</div></div>
+      <div class="gl-row"><div class="gl-t">context</div><div class="gl-d"><strong>What the agent can see right now.</strong> It isn't what's in your repo: it's what it read. The gap between those two explains almost every bad answer.</div></div>
+      <div class="gl-row"><div class="gl-t">model</div><div class="gl-d">The brain. You can swap it. The default one is fine; don't spend the session choosing.</div></div>
+      <div class="gl-row"><div class="gl-t">tools</div><div class="gl-d">What the agent can do besides writing text: <strong>Read, Edit, Bash, Search</strong>. That's why it asks for permission: some of them touch your disk.</div></div>
+      <div class="gl-row"><div class="gl-t">permission mode</div><div class="gl-d">What it can do without asking you. It goes from asking about everything to asking about nothing. <strong>Day 1: it asks about everything.</strong></div></div>
+      <div class="gl-row"><div class="gl-t">session</div><div class="gl-d">The conversation in progress, with everything it has piled up. When it gets tangled, don't argue with it: <strong>reset and start over</strong>, telling it what to read.</div></div>
+      <div class="gl-row"><div class="gl-t">plan mode</div><div class="gl-d">A mode where it only reads and proposes, without touching anything. If you're nervous about letting it loose on a repo that matters, start here.</div></div>
+    </div>
+
+    <div class="note"><strong>Parking lot.</strong> <code>context window</code>, <code>tokens</code>, <code>MCP</code>, <code>subagents</code> and <code>hooks</code> are real and useful, but on day 1 they don't change anything you're going to write. We cover them in <strong>session 2</strong>, once you've felt them.</div>
+  </div>
+</section>
+
+<!-- REPO -->
+<section class="sec" id="repo">
+  <div class="wrap">
+    <div class="eyebrow">// if you didn't bring a repo</div>
+    <h2>Use this one.</h2>
+    <p class="lead">If your code belongs to your company and you don't want to send it to a third party, or you don't want to share your screen with it, work here. It's the right professional call, not an excuse.</p>
+
+    <p><strong>With a terminal:</strong></p>
+<pre><code>git clone https://github.com/eonoe/coding-agents-101
+cd coding-agents-101/example
+git checkout -b agent-session-1</code></pre>
+
+    <p><strong>Without a terminal:</strong> <a href="https://github.com/eonoe/coding-agents-101/archive/refs/heads/main.zip">download the ZIP</a>, unzip it, and open the <code>coding-agents-101/example</code> folder in your IDE. You don't need git or a branch: it's your own copy. If something goes wrong, delete it and download it again.</p>
+
+    <div class="warn"><strong>Open the agent inside <code>example/</code>, not at the root of the repo.</strong> If you open it outside, it reads the workshop materials instead of the project, and the exercise loses its point.</div>
+
+    <p>It's a tiny CLI that splits a trip's expenses between several people. It runs with <code>node index.js</code>, needs nothing installed, and has the problems any real project has when nobody has given it some love in a while.</p>
+  </div>
+</section>
+
+<!-- DOWNLOADS -->
+<section class="sec" id="descargas">
+  <div class="wrap">
+    <div class="eyebrow">// take them with you</div>
+    <h2>The files you'll actually reuse.</h2>
+    <p class="lead">The files you'll open on your next project. Yours to keep, whether or not you make it to every session. The files themselves are in Spanish.</p>
+
+    <div class="dl">
+      <a class="dlc" href="../files/AGENTS.md">
+        <h3>AGENTS.md - template</h3>
+        <p>You fill it in for your project and the coding agent starts every session knowing your rules. We go deep on it in session 2.</p>
+      </a>
+      <a class="dlc" href="../files/revision.md">
+        <h3>Review checklist</h3>
+        <p>What to look for when you read what a coding agent wrote. Six passes, in order, and the first three catch almost everything.</p>
+      </a>
+      <a class="dlc" href="../files/prompts.md">
+        <h3>Prompts worth keeping</h3>
+        <p>The few you really end up using every week.</p>
+      </a>
+      <a class="dlc" href="../files/brief-diario/SKILL.md">
+        <h3>brief-diario - a full skill</h3>
+        <p>A companion example: your calendar and your email crossed into a twenty-line brief. Runs the same in Claude Code and in Antigravity.</p>
+      </a>
+      <a class="dlc" href="../files/tu-companion.md">
+        <h3>Your own companion - the guide</h3>
+        <p>The recipe for building yours, not mine: from the question you already ask yourself to a skill that runs on its own. With the blank template and the checklist.</p>
+      </a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <p><strong>Coding Agents 101</strong> - three live sessions · Tuesdays and Thursdays, Dec 15 to 22, 6:00 PM (GMT-4)</p>
+    <p>Meet: <a href="https://meet.google.com/qxk-zffm-ojo">meet.google.com/qxk-zffm-ojo</a>, the same link works for all three. Join 5 minutes early.</p>
+    <p style="margin-top:14px;">We record everything. If you miss one, you still get it. · <a href="../">All days</a> · <a href="en.html">The kit</a> · <a href="https://eonoe.github.io/">The workshop</a></p>
+  </div>
+</footer>
+<script>
+document.querySelectorAll('.copy').forEach(function(btn){
+  btn.addEventListener('click', function(){
+    var pre = btn.closest('.prompt').querySelector('pre');
+    function ok(){
+      btn.textContent = 'Copied';
+      btn.classList.add('ok');
+      setTimeout(function(){ btn.textContent = 'Copy'; btn.classList.remove('ok'); }, 1600);
+    }
+    // Safari y navegadores sin permiso de portapapeles: seleccionamos el texto
+    // para que un Cmd-C manual funcione igual.
+    function fallback(){
+      var rango = document.createRange();
+      rango.selectNodeContents(pre);
+      var sel = window.getSelection();
+      sel.removeAllRanges();
+      sel.addRange(rango);
+      btn.textContent = 'Cmd-C';
+      setTimeout(function(){ btn.textContent = 'Copy'; }, 2400);
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(pre.innerText).then(ok, fallback);
+    } else {
+      fallback();
+    }
+  });
+});
+</script>
+</body>
+</html>
