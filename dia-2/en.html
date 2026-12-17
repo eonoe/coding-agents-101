@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Day 2 - How an agent really works</title>
+<meta name="description" content="Session 2 of Coding Agents 101: the agent loop, tools, verification, context, AGENTS.md, memory, skills, CLI vs MCP, subagents, permissions and how to share your setup.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23ffd400'/%3E%3Ctext x='16' y='21' font-family='monospace' font-size='14' font-weight='700' text-anchor='middle' fill='%230b0b10'%3ETL%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/kit.css">
+</head>
+<body>
+
+<div class="marq" aria-hidden="true">
+  <div class="marq-track">
+    <span>· day 2 · how an agent works · thu, dec 17 </span><span>· day 2 · how an agent works · thu, dec 17 </span>
+  </div>
+</div>
+
+<header class="hero">
+  <div class="wrap">
+    <nav class="langs" aria-label="Language"><a href="./" hreflang="es">ES</a><a href="en.html" aria-current="true" hreflang="en">EN</a></nav>
+    <div class="tag">// day 2 · Thu, Dec 17</div>
+    <h1>How an agent really works</h1>
+    <p>Everything general about agents in one session: the loop, tools, verification, context, AGENTS.md, memory, skills, CLI vs MCP, subagents, permissions and how to share your setup with your team.</p>
+    <div class="meta">
+      <span class="chip">2 hours · intense</span>
+      <a class="chip" href="../kit/">The kit (in Spanish)</a>
+      <a class="chip" href="../slides-dia-2-en.html">The slides →</a>
+    </div>
+  </div>
+</header>
+
+<nav class="toc">
+  <div class="wrap toc-in">
+    <a href="#loop">1 · The loop and tools</a>
+    <a href="#verificacion">2 · Verification</a>
+    <a href="#context">3 · Context</a>
+    <a href="#agents-md">4 · AGENTS.md and memory</a>
+    <a href="#skills">5 · Skills</a>
+    <a href="#cli-mcp">6 · CLI vs MCP</a>
+    <a href="#subagents">7 · Subagents</a>
+    <a href="#permissions">8 · Permissions</a>
+    <a href="#compartir">9 · Sharing your setup</a>
+    <a href="#prompts">Prompts</a>
+    <a href="../kit/">The kit</a>
+  </div>
+</nav>
+
+<main>
+<!-- RECAP -->
+<section class="sec" id="recap">
+  <div class="wrap">
+    <div class="eyebrow">// if you missed it</div>
+    <h2>Couldn't join, or got there late?</h2>
+    <!-- Noe: cuando Meet entregue la grabación de hoy (jue 17 dic), agrega aquí un botón:
+         <p><a class="btn btn-pop btn-sm" href="LINK">Ver la grabación del día 2 →</a></p> -->
+    <p class="lead">Here's everything we covered, concept by concept, with <a href="../slides-dia-2-en.html">the slides</a> and the prompts we ran live. The prompts work the same in your own repo or in <code>example/</code>, the course's practice project. You don't need to have been there to do them.</p>
+
+    <div class="note"><strong>For Tuesday the 22nd:</strong> get your own project agent-ready with <a href="#tu-turno">your turn</a>. Bring your AGENTS.md and one skill. They're the material for the Software Factory.</div>
+
+  </div>
+</section>
+
+<!-- POR QUE -->
+<section class="sec" id="idea">
+  <div class="wrap">
+    <div class="eyebrow">// why it matters</div>
+    <h2>It worked on my laptop. Then a teammate tried it.</h2>
+    <p class="lead">Seven projects, real outputs, Excel reports with exact tabs and formats. Handed to a colleague, none of it came out the same. The know-how lived in a chat history. This session is about moving it into the repo, where the agent and your team can find it.</p>
+  </div>
+</section>
+
+<!-- 1 LOOP -->
+<section class="sec" id="loop">
+  <div class="wrap">
+    <div class="eyebrow">// 1 · foundations</div>
+    <h2>An agent is a model, tools and a loop.</h2>
+    <p class="lead">A chatbot answers once. An agent keeps acting on the result of its last action. Your job: the goal, the limits and the check.</p>
+    <div class="grid">
+      <div class="card"><span class="k">1 · Gather</span><h3>Understands the task</h3><p>Reads files, searches, runs commands.</p></div>
+      <div class="card"><span class="k">2 · Act</span><h3>Makes the change</h3><p>Edits code or runs a command.</p></div>
+      <div class="card"><span class="k">3 · Verify</span><h3>Checks</h3><p>Runs the tests, reads the output, looks at the result.</p></div>
+      <div class="card"><span class="k">4 · Repeat (or stop)</span><h3>Keeps going or stops</h3><p>Until the checks pass or it needs you.</p></div>
+    </div>
+    <h3>The model never touches your machine. It asks.</h3>
+    <ol>
+      <li>The harness (Claude Code, Codex, Antigravity) tells the model which tools exist: read, edit, bash (terminal), search.</li>
+      <li>The model replies with a tool call, for example: run <code>node --test</code>.</li>
+      <li>The harness checks permissions, runs it, and pastes the output back.</li>
+      <li>The model reads the output and decides the next step.</li>
+    </ol>
+    <div class="note"><strong>Why this matters:</strong> everything the agent can do is a tool you can see, allow or block. And every result it sees lands in its context. Try it with <a href="#prompts">P1</a>.</div>
+  </div>
+</section>
+
+<!-- 2 VERIFICACION -->
+<section class="sec" id="verificacion">
+  <div class="wrap">
+    <div class="eyebrow">// 2 · verification</div>
+    <h2>An agent without a check is guessing.</h2>
+    <p class="lead">It's the single biggest quality lever. The loop only converges if there's something to converge on.</p>
+    <div class="rule"><h3>Tests</h3><p>The strongest check. Ask for the test first, see it fail, then fix.</p></div>
+    <div class="rule"><h3>Linters and types</h3><p>Cheap, fast, and catch a whole class of mistakes on every edit.</p></div>
+    <div class="rule"><h3>Run the app</h3><p>Start it, call the endpoint, open the page, take a screenshot.</p></div>
+    <div class="rule"><h3>You</h3><p>Read the diff. Done means it passed the check, not that the agent said done.</p></div>
+    <div class="note">Write the check into your prompt and into AGENTS.md: <em>“Run node --test before saying done.”</em> Hooks can run it automatically after every edit.</div>
+  </div>
+</section>
+
+<!-- 3 CONTEXT -->
+<section class="sec" id="context">
+  <div class="wrap">
+    <div class="eyebrow">// 3 · context</div>
+    <h2>The context window is the agent's whole world.</h2>
+    <p class="lead">The agent knows nothing that isn't in this window. What's in it right now:</p>
+    <ul>
+      <li>The harness's own instructions and tool list.</li>
+      <li>Your AGENTS.md and any MCP tool definitions.</li>
+      <li>Every file it read and every command output.</li>
+      <li>Your whole conversation so far.</li>
+    </ul>
+    <p>Everything costs tokens, the unit the model reads and you pay for. As the window fills, older details get summarized or lost, and quality drops well before it's full.</p>
+    <h3>Keep the context clean</h3>
+    <div class="grid">
+      <div class="card"><span class="k">01</span><h3>One task per session</h3><p>Start fresh for the next one.</p></div>
+      <div class="card"><span class="k">02</span><h3>Clear and compact</h3><p><code>/clear</code> between tasks, <code>/compact</code> on a long session.</p></div>
+      <div class="card"><span class="k">03</span><h3>Point to files</h3><p><code>@path</code> instead of pasting them.</p></div>
+      <div class="card"><span class="k">04</span><h3>Plan first</h3><p>Plan anything big, then execute the plan in a clean session.</p></div>
+    </div>
+    <div class="note"><strong>Most “the agent got dumb” moments</strong> are a full or polluted context. Also match the model to the task: fast for small edits, strongest for design and debugging.</div>
+  </div>
+</section>
+
+<!-- 4 AGENTS.MD Y MEMORIA -->
+<section class="sec" id="agents-md">
+  <div class="wrap">
+    <div class="eyebrow">// 4 · AGENTS.md and memory</div>
+    <h2>A README for agents.</h2>
+    <p class="lead">A file at the root of the project that almost every coding agent reads on its own when it starts. Every line is read on every task, so keep it short.</p>
+    <div class="grid">
+      <div class="card"><span class="k">what goes in</span><h3>What the code doesn't say</h3><p>How to build, test and run it. Conventions. What never to touch. What “done” means here.</p></div>
+      <div class="card"><span class="k">what stays out</span><h3>What you don't need</h3><p>Secrets and keys. Long docs: link to them. What the code already says.</p></div>
+    </div>
+<pre><code># AGENTS.md
+Trip expense splitter. Node 20, no dependencies.
+
+## Commands
+- Run: node index.js trip.json
+- Test: node --test
+
+## Rules
+- Money is integer cents. Never floats.
+- Every change gets a test.
+- Don't edit the tests to make them pass.
+
+## Done means
+node --test passes and the README example still runs.</code></pre>
+    <p>If your agent uses another file name, point that file to AGENTS.md. In Claude Code: a <code>CLAUDE.md</code> that says <code>@AGENTS.md</code>.</p>
+    <p><a class="btn btn-sm" href="../files/AGENTS.md" download>Download the template</a></p>
+
+    <h3>Memory: if you explain it twice, put it in AGENTS.md or a skill</h3>
+    <table class="tbl">
+      <tr><th>Layer</th><th>Where it lives</th><th>Who gets it</th><th>Lasts</th></tr>
+      <tr><td>Session</td><td>The chat</td><td>Only this session</td><td>Until /clear</td></tr>
+      <tr><td>Project</td><td>AGENTS.md, skills, docs in the repo</td><td>Everyone who clones it</td><td>As long as the repo</td></tr>
+      <tr><td>Personal</td><td>A file in your home folder</td><td>Only you, every project</td><td>Until you change it</td></tr>
+    </table>
+    <p>The agent doesn't remember yesterday. The repo does.</p>
+
+    <h3>From second brain to company brain</h3>
+    <div class="grid">
+      <div class="card"><span class="k">personal</span><h3>Your notes</h3><p>Stays on your machine. Feeds only your agent.</p></div>
+      <div class="card"><span class="k">project</span><h3>The repo</h3><p>AGENTS.md, skills, docs/decisions. The team gets it with git.</p></div>
+      <div class="card"><span class="k">company</span><h3>Everything else</h3><p>Wiki, Notion, Drive, tickets, Slack. The agent searches it through MCP or a search index and reads only what's relevant.</p></div>
+    </div>
+    <div class="warn"><strong>Where it goes wrong:</strong> stale or conflicting docs (the agent trusts both), access (it sees what the connected account sees), secrets and personal data, and nobody owning the curation. Ask it to cite the doc it used. A company brain is only as good as its weakest doc.</div>
+  </div>
+</section>
+
+<!-- 5 SKILLS -->
+<section class="sec" id="skills">
+  <div class="wrap">
+    <div class="eyebrow">// 5 · skills</div>
+    <h2>A skill is a task the agent learns once.</h2>
+    <p class="lead">AGENTS.md is how we work here, always on. A skill is how to do one job, loaded when needed. It's the answer to the Excel report problem: the format lives in the skill, not in someone's chat.</p>
+    <div class="grid">
+      <div class="card"><span class="k">a folder</span><h3>SKILL.md</h3><p>A name, a description and the steps. Scripts and templates sit beside it.</p></div>
+      <div class="card"><span class="k">loads on its own</span><h3>When it's needed</h3><p>The agent sees only the description until a task needs it, so it barely touches the context.</p></div>
+      <div class="card"><span class="k">with git</span><h3>Shared</h3><p>Your teammate gets the same report, same tabs, same format, every time.</p></div>
+    </div>
+<pre><code># .claude/skills/trip-report/SKILL.md
+---
+name: trip-report
+description: Writes the expense report for a trip. Use when asked
+  for a trip report or summary.
+---
+1. Run: node index.js &lt;trip file&gt;
+2. Write reports/&lt;trip name&gt;.md with a table:
+   person | paid | balance
+3. End with who pays whom to settle up.
+4. Check balances add up to zero. If not, stop and say so.</code></pre>
+    <p>Note step 4: the skill carries its own check. SKILL.md is a shared format; each agent reads it from its own folder (Claude Code: <code>.claude/skills/</code>). Another example in the kit: <a href="../files/brief-diario/SKILL.md">brief-diario</a>.</p>
+
+    <h3 id="estructura">A skill isn't a list. It's a tree.</h3>
+<pre><code>.claude/skills/release/
+  SKILL.md         ← name + description
+  changelog.md     ← sub-skill
+  version.md       ← sub-skill
+  deploy-check.md  ← sub-skill
+  scripts/
+    smoke-test.sh
+  references/
+    semver.md</code></pre>
+    <p>The agent reads it in layers: the description is always in context, SKILL.md opens when the task matches, and each sub-skill, script or reference only when that step comes up. That's why a big skill still costs almost no context.</p>
+
+    <h3 id="skills-de-skills">In a bigger setup: skills inside skills</h3>
+    <div style="margin:16px 0;"><svg role="img" aria-label="The finance skill with four skills under it; to pay bills, only accounts-payable loads" viewBox="0 0 1120 480" xmlns="http://www.w3.org/2000/svg" style="display:block;width:100%;height:auto;"><rect x="250" y="2" width="620" height="60" rx="30" fill="none" stroke="#0b0b10" stroke-width="3" stroke-dasharray="10 8"/><text x="560" y="42" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="26" fill="#0b0b10">“Pay this week’s bills”</text><line x1="560" y1="62" x2="560" y2="112" stroke="#0b0b10" stroke-width="5"/><rect x="350" y="112" width="420" height="112" rx="16" fill="#ffd400" stroke="#0b0b10" stroke-width="4"/><text x="560" y="160" text-anchor="middle" font-family="Space Grotesk, Arial, sans-serif" font-size="40" font-weight="700" fill="#0b0b10">finance</text><text x="560" y="198" text-anchor="middle" font-family="JetBrains Mono, Courier New, monospace" font-size="20" fill="#0b0b10">SKILL.md · description</text><line x1="560" y1="224" x2="560" y2="272" stroke="#0b0b10" stroke-width="5"/><line x1="131.0" y1="272" x2="989.0" y2="272" stroke="rgba(11,11,16,.3)" stroke-width="3"/><line x1="560" y1="272" x2="417.0" y2="272" stroke="#0b0b10" stroke-width="5"/><line x1="131.0" y1="272" x2="131.0" y2="320" stroke="rgba(11,11,16,.3)" stroke-width="3"/><rect x="0" y="320" width="262" height="108" rx="14" fill="none" stroke="rgba(11,11,16,.3)" stroke-width="3"/><text x="131.0" y="362" text-anchor="middle" font-family="JetBrains Mono, Courier New, monospace" font-size="21" font-weight="700" fill="rgba(11,11,16,.5)">bookkeeping</text><text x="131.0" y="400" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="21" fill="rgba(11,11,16,.5)">ledger and reconciling</text><text x="131.0" y="466" text-anchor="middle" font-family="JetBrains Mono, Courier New, monospace" font-size="19" font-weight="700" fill="rgba(11,11,16,.3)">not loaded</text><line x1="417.0" y1="272" x2="417.0" y2="320" stroke="#0b0b10" stroke-width="5"/><rect x="286" y="320" width="262" height="108" rx="14" fill="#ffd400" stroke="#0b0b10" stroke-width="4"/><text x="417.0" y="362" text-anchor="middle" font-family="JetBrains Mono, Courier New, monospace" font-size="21" font-weight="700" fill="#0b0b10">accounts-payable</text><text x="417.0" y="400" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="21" fill="#0b0b10">bills to pay</text><text x="417.0" y="466" text-anchor="middle" font-family="JetBrains Mono, Courier New, monospace" font-size="19" font-weight="700" fill="#1f1ce0">loaded</text><line x1="703.0" y1="272" x2="703.0" y2="320" stroke="rgba(11,11,16,.3)" stroke-width="3"/><rect x="572" y="320" width="262" height="108" rx="14" fill="none" stroke="rgba(11,11,16,.3)" stroke-width="3"/><text x="703.0" y="362" text-anchor="middle" font-family="JetBrains Mono, Courier New, monospace" font-size="21" font-weight="700" fill="rgba(11,11,16,.5)">accounts-receivable</text><text x="703.0" y="400" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="21" fill="rgba(11,11,16,.5)">money owed to you</text><text x="703.0" y="466" text-anchor="middle" font-family="JetBrains Mono, Courier New, monospace" font-size="19" font-weight="700" fill="rgba(11,11,16,.3)">not loaded</text><line x1="989.0" y1="272" x2="989.0" y2="320" stroke="rgba(11,11,16,.3)" stroke-width="3"/><rect x="858" y="320" width="262" height="108" rx="14" fill="none" stroke="rgba(11,11,16,.3)" stroke-width="3"/><text x="989.0" y="362" text-anchor="middle" font-family="JetBrains Mono, Courier New, monospace" font-size="21" font-weight="700" fill="rgba(11,11,16,.5)">reporting</text><text x="989.0" y="400" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="21" fill="rgba(11,11,16,.5)">month-end close</text><text x="989.0" y="466" text-anchor="middle" font-family="JetBrains Mono, Courier New, monospace" font-size="19" font-weight="700" fill="rgba(11,11,16,.3)">not loaded</text></svg></div>
+<pre><code>skills/finance/
+  SKILL.md                ← index
+  bookkeeping.md
+  accounts-payable.md
+  accounts-receivable.md
+  reporting.md
+  scripts/</code></pre>
+    <p>One skill is enough to start. As your setup grows, it can look like this: one big skill (finance) with smaller skills under it. When the task is “pay this week's bills”, the agent reads finance's description, opens its SKILL.md as an index, and then only accounts-payable. The rest never enters the context. Same idea for slides: one presentations skill, with a part for Google Slides and another for PowerPoint.</p>
+
+    <h3 id="commands">A command is a prompt you run by name</h3>
+    <div class="grid">
+      <div class="card"><span class="k">yours</span><h3>Saved prompt</h3><p><code>.claude/commands/review.md</code> becomes <code>/review</code> (or your agent's equivalent). Takes arguments: <code>/review src/split.js</code></p></div>
+      <div class="card"><span class="k">already there</span><h3>Built-in</h3><p><code>/clear</code>, <code>/compact</code>, <code>/context</code>, <code>/mcp</code> and <code>/permissions</code>.</p></div>
+      <div class="card"><span class="k">the difference</span><h3>Command or skill?</h3><p>You trigger a command. The agent picks a skill by its description.</p></div>
+    </div>
+    <p>If you always want to decide when it runs, make it a command. If the agent should notice when it applies, make it a skill.</p>
+  </div>
+</section>
+
+<!-- 6 CLI VS MCP -->
+<section class="sec" id="cli-mcp">
+  <div class="wrap">
+    <div class="eyebrow">// 6 · tools</div>
+    <h2>CLI or MCP: two ways to give an agent new powers.</h2>
+    <div class="grid">
+      <div class="card"><span class="k">CLI</span><h3>A command in the terminal</h3><p>git, gh, npm, psql, gcloud. No setup if it's installed, the agent already knows most of them, and they compose with pipes and scripts.</p></div>
+      <div class="card"><span class="k">MCP</span><h3>A server with ready-made tools</h3><p>Notion, Slack, Figma, a database, a browser. For systems with no good CLI, it handles sign-in for you and works where there's no terminal.</p></div>
+    </div>
+    <div class="note"><strong>Rule of thumb:</strong> CLI first when one exists. Add MCP when there isn't one, or the agent has no terminal. Every MCP server's tool list costs context, so connect only what the task needs. MCP = Model Context Protocol, an open standard so any agent can use any tool server.</div>
+  </div>
+</section>
+
+<!-- 7 SUBAGENTS -->
+<section class="sec" id="subagents">
+  <div class="wrap">
+    <div class="eyebrow">// 7 · subagents</div>
+    <h2>Send a helper with its own clean context.</h2>
+    <div class="grid">
+      <div class="card"><span class="k">how it works</span><h3>Hand off</h3><p>The main agent hands off a task. The subagent works in a fresh context and returns only a short summary.</p></div>
+      <div class="card"><span class="k">use it for</span><h3>Heavy lifting</h3><p>Searching a big codebase, reviewing a diff, researching docs, running checks in parallel.</p></div>
+      <div class="card"><span class="k">watch out</span><h3>It can't see your chat</h3><p>Give it a clear brief. It costs more tokens overall.</p></div>
+    </div>
+    <p>Define your own as a file in the repo (Claude Code: <code>.claude/agents/reviewer.md</code>) with a name, a description, its tools and its instructions. Subagents protect the main context, and they're the bridge to the Software Factory.</p>
+  </div>
+</section>
+
+<!-- 8 PERMISSIONS -->
+<section class="sec" id="permissions">
+  <div class="wrap">
+    <div class="eyebrow">// 8 · permissions and commands</div>
+    <h2>Decide what runs alone and what needs your yes.</h2>
+    <div class="grid">
+      <div class="card"><span class="k">allow</span><h3>Safe and frequent</h3><p>Read files, run the tests, git status.</p></div>
+      <div class="card"><span class="k">ask</span><h3>Anything new</h3><p>Installs, network calls, editing config.</p></div>
+      <div class="card"><span class="k">deny</span><h3>Never alone</h3><p>Pushing to main, reading .env, rm -rf, production.</p></div>
+    </div>
+    <p>Start strict and loosen as you trust it. Plan mode reads but doesn't edit. Skip-all-permissions modes belong only in a sandbox. Commands are saved prompts you run by name, like <code>/review</code>: same words every time.</p>
+    <p style="color:var(--ink2);">Claude Code: <code>/permissions</code> and <code>.claude/settings.json</code>. Codex: approval and sandbox modes. Antigravity: its agent settings.</p>
+  </div>
+</section>
+
+<!-- 9 COMPARTIR -->
+<section class="sec" id="compartir">
+  <div class="wrap">
+    <div class="eyebrow">// 9 · sharing your setup</div>
+    <h2>Your setup is code. Put it in the repo.</h2>
+    <table class="tbl">
+      <tr><th>File</th><th>What it holds</th><th>Commit it?</th></tr>
+      <tr><td><code>AGENTS.md</code></td><td>Project rules</td><td>Yes</td></tr>
+      <tr><td><code>.claude/skills/</code>, <code>.claude/commands/</code>, <code>.claude/agents/</code></td><td>Skills, commands, subagents</td><td>Yes</td></tr>
+      <tr><td><code>.claude/settings.json</code></td><td>Team permissions and hooks</td><td>Yes</td></tr>
+      <tr><td><code>.mcp.json</code></td><td>Team MCP servers, keys as <code>${ENV_VARS}</code></td><td>Yes</td></tr>
+      <tr><td><code>.claude/settings.local.json</code></td><td>Your personal overrides</td><td>No, gitignore it</td></tr>
+      <tr><td><code>.env</code>, tokens, keys</td><td>Secrets</td><td>Never</td></tr>
+    </table>
+    <p>Across many repos: package it as a plugin (Claude Code) that your team installs, or keep personal settings in a dotfiles repo. The paths above are Claude Code's; in other agents AGENTS.md is shared the same way, and skills, MCP and permissions live in their own config folders.</p>
+
+    <h3 id="antigravity">Same repo, another agent: Antigravity</h3>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px;">
+<pre><code># Claude Code
+my-repo/
+  AGENTS.md
+  CLAUDE.md        ← @AGENTS.md
+  .mcp.json
+  .claude/
+    settings.json  ← permissions
+    skills/release/SKILL.md
+    commands/review.md
+    agents/reviewer.md</code></pre>
+<pre><code># Antigravity
+my-repo/
+  AGENTS.md        ← read too
+  .agents/
+    rules/*.md     ← extra rules
+    mcp_config.json
+    skills/release/SKILL.md
+    skills/review/SKILL.md ← /review
+
+  permissions: per user, in Settings</code></pre>
+    </div>
+    <p>Same idea, another folder: <code>.claude/</code> becomes <code>.agents/</code>. In Antigravity a skill is also the slash command, and permissions stay with each person, not in the repo. For custom subagents, check <a href="https://antigravity.google/docs/skills">Antigravity's docs</a>.</p>
+  </div>
+</section>
+
+<!-- PROMPTS -->
+<section class="sec" id="prompts">
+  <div class="wrap">
+    <div class="eyebrow">// copy and paste</div>
+    <h2>Six prompts, one per concept.</h2>
+    <p class="lead">Run them in your repo or in <code>example/</code> (<code>git clone https://github.com/eonoe/coding-agents-101</code> and open the agent inside <code>example/</code>). One per session: open a clean one between prompts.</p>
+    <div class="prompt">
+      <div class="prompt-head">
+        <span class="prompt-n">P1</span>
+        <span class="prompt-t">The loop - fix it and prove it</span>
+        <button class="copy" type="button">Copy</button>
+      </div>
+<pre><code>Run this project's tests. If any fail, fix them without
+changing the test, and run the tests again.
+
+At the end tell me:
+1. What command you ran to verify and what output it gave you.
+2. Which files you changed.
+3. If nothing was failing: write a new test for a case that isn't
+   covered today, watch it fail, and then make it pass.</code></pre>
+      <p class="prompt-why">Watch the loop: gather, act, verify, repeat. Check whether it really runs the tests or just says it ran them.</p>
+    </div>
+    <div class="prompt">
+      <div class="prompt-head">
+        <span class="prompt-n">P2</span>
+        <span class="prompt-t">Context - what you read and what you didn't</span>
+        <button class="copy" type="button">Copy</button>
+      </div>
+<pre><code>Without changing anything, tell me about this repo:
+
+1. The exact list of files you opened to understand it.
+2. The parts of the repo you did NOT open, and what you might be
+   missing because of that.
+3. How much of your context you think you've used so far in this session.</code></pre>
+      <p class="prompt-why">Do this in a fresh session. The list of what it didn't read is the useful part.</p>
+    </div>
+    <div class="prompt">
+      <div class="prompt-head">
+        <span class="prompt-n">P3</span>
+        <span class="prompt-t">AGENTS.md - the draft, short</span>
+        <button class="copy" type="button">Copy</button>
+      </div>
+<pre><code>Read this repo and draft an AGENTS.md of under 25 lines:
+how to build, test and run it, the conventions you see,
+what never to touch and what done means.
+
+Only include what you CAN'T figure out by reading the code.
+Ask me what you can't figure out, outside the file.</code></pre>
+      <p class="prompt-why">Then test it in a clean session. In the same session the agent already knows everything and you're not testing anything.</p>
+    </div>
+    <div class="prompt">
+      <div class="prompt-head">
+        <span class="prompt-n">P4</span>
+        <span class="prompt-t">Skills - something you repeat, saved</span>
+        <button class="copy" type="button">Copy</button>
+      </div>
+<pre><code>I want to turn a task I repeat into a skill.
+
+The task is: [describe the task, for example "the weekly expense
+report in this format"].
+
+Create the skill folder with a SKILL.md that has a name,
+a description (when to use it) and the steps in order. The last step
+has to check the result and stop if something doesn't add up.
+Then use it once and show me the result.</code></pre>
+      <p class="prompt-why">The description is what makes the agent load it on its own. Write it thinking about how you'd ask for it.</p>
+    </div>
+    <div class="prompt">
+      <div class="prompt-head">
+        <span class="prompt-n">P5</span>
+        <span class="prompt-t">Subagents - a reviewer that doesn't edit</span>
+        <button class="copy" type="button">Copy</button>
+      </div>
+<pre><code>Use a subagent to review the uncommitted changes: bugs and
+missing tests. Have it report in five points at most.
+Don't edit anything.</code></pre>
+      <p class="prompt-why">The subagent works with its own clean context and hands you back only the summary.</p>
+    </div>
+    <div class="prompt">
+      <div class="prompt-head">
+        <span class="prompt-n">P6</span>
+        <span class="prompt-t">Sharing - what gets committed and what doesn't</span>
+        <button class="copy" type="button">Copy</button>
+      </div>
+<pre><code>Review this repo's agent setup (AGENTS.md, CLAUDE.md,
+.claude/, .mcp.json or whatever my agent uses) and give me a table:
+
+file | what it holds | goes in git? | why
+
+Flag any secret, token or key that's in a file that gets
+committed, and suggest how to move it to an environment variable.
+Don't change anything yet.</code></pre>
+    </div>
+  </div>
+</section>
+
+<!-- TU TURNO -->
+<section class="sec" id="tu-turno">
+  <div class="wrap">
+    <div class="eyebrow">// your turn · for Tuesday the 22nd</div>
+    <h2>Make your own project agent-ready.</h2>
+    <ol>
+      <li>Ask your agent to draft an AGENTS.md (<a href="#prompts">P3</a>): commands, rules, what done means. Under 25 lines.</li>
+      <li>Start a fresh session and give it one real task. Does it run your check?</li>
+      <li>Turn one thing you repeat into a skill (<a href="#prompts">P4</a>).</li>
+      <li>Allow your test command. Commit the setup. Share the repo.</li>
+    </ol>
+    <div class="note"><strong>Tuesday the 22nd is the Software Factory:</strong> today's pieces become one shared factory a small team can run, with rules, skills, subagents and checks. Bring your AGENTS.md and your skill.</div>
+    <div class="daynav">
+      <a href="../dia-1/">← Day 1</a>
+      <span class="sep">·</span>
+      <a href="../">All days</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <p><strong>Coding Agents 101</strong> · session 2 · Thursday, December 17</p>
+    <p style="margin-top:14px;"><a href="../">All days</a> · <a href="../kit/">The kit</a> · <a href="../slides-dia-2-en.html">The slides</a> · <a href="https://eonoe.github.io/">The workshop</a></p>
+  </div>
+</footer>
+
+<script>
+document.querySelectorAll('.copy').forEach(function(btn){
+  btn.addEventListener('click', function(){
+    var pre = btn.closest('.prompt').querySelector('pre');
+    function ok(){
+      btn.textContent = 'Copied';
+      btn.classList.add('ok');
+      setTimeout(function(){ btn.textContent = 'Copy'; btn.classList.remove('ok'); }, 1600);
+    }
+    // Safari y navegadores sin permiso de portapapeles: seleccionamos el texto
+    // para que un Cmd-C manual funcione igual.
+    function fallback(){
+      var rango = document.createRange();
+      rango.selectNodeContents(pre);
+      var sel = window.getSelection();
+      sel.removeAllRanges();
+      sel.addRange(rango);
+      btn.textContent = 'Cmd-C';
+      setTimeout(function(){ btn.textContent = 'Copy'; }, 2400);
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(pre.innerText).then(ok, fallback);
+    } else {
+      fallback();
+    }
+  });
+});
+</script>
+
+</body>
+</html>
