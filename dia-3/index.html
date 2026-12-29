@@ -256,6 +256,28 @@ Si no lo puedes respaldar, dilo con esas palabras y no lo defiendas.</code></pre
   </div>
 </section>
 
+<!-- FABRICA - el setup que se usa en la grabacion de la sesion 3. -->
+<section class="sec" id="fabrica">
+  <div class="wrap">
+    <div class="eyebrow">// el software factory · el setup del video</div>
+    <h2>Arma tu fábrica en una sola corrida.</h2>
+    <p class="lead">Es el setup que usamos en la grabación del Software Factory. Crea <code>~/fabrica</code> sobre el <a href="https://github.com/eonoe/coding-agents-101/tree/main/example">proyecto de práctica</a>, con los roles (spec, build, review), el script <code>factory/f</code> y un primer commit. Necesitas git, Node 18 o más, y Claude Code o Codex con sesión iniciada.</p>
+
+    <div class="prompt">
+      <div class="prompt-head">
+        <span class="prompt-n">$</span>
+        <span class="prompt-t">Bajarlo y correrlo, en la terminal</span>
+        <button class="copy" type="button">Copiar</button>
+      </div>
+<pre><code>curl -fsSL https://eonoe.github.io/coding-agents-101/files/fabrica-setup.sh -o fabrica-setup.sh
+bash fabrica-setup.sh</code></pre>
+      <div class="prompt-why"><strong>Al final te muestra los tests en todo:</strong> esos son tus tickets. Si quieres empezar de cero, borra la fábrica con <code>rm -rf ~/fabrica ~/fabrica-wt</code> y córrelo otra vez.</div>
+    </div>
+
+    <p><a class="btn btn-sm" href="../files/fabrica-setup.sh">Ver el script antes de correrlo →</a></p>
+  </div>
+</section>
+
 <!-- TAREA -->
 <section class="sec" id="tarea">
   <div class="wrap">
