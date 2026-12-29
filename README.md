@@ -33,6 +33,7 @@ decir en voz alta durante una llamada que `/dia-2/`.
 | [`files/prompts.md`](files/prompts.md) | Los prompts que vale la pena guardar |
 | [`files/brief-diario/SKILL.md`](files/brief-diario/SKILL.md) | La skill del companion diario - correo + calendario. Sirve en Claude Code y en Antigravity sin editarla |
 | [`files/tu-companion.md`](files/tu-companion.md) | La guía para armar tu propio companion, paso por paso. El `brief-diario` es el ejemplo; esta es la receta |
+| [`files/fabrica-setup.sh`](files/fabrica-setup.sh) | El setup del Software Factory del día 3: arma `~/fabrica` sobre el proyecto de práctica en una sola corrida |
 | [`example/`](example/) | Un proyecto de práctica, por si no traes repo propio |
 
 ## Publicar el día siguiente
